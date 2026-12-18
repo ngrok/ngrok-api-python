@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="abuse_reports.html">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -286,11 +287,11 @@
 <li><p><strong>oidc</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointOIDC" title="ngrok.datatypes.EndpointOIDC"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointOIDC</span></code></a>) – oidc module configuration or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></li>
 <li><p><strong>websocket_tcp_converter</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointWebsocketTCPConverter" title="ngrok.datatypes.EndpointWebsocketTCPConverter"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointWebsocketTCPConverter</span></code></a>) – websocket to tcp adapter configuration or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></li>
 <li><p><strong>user_agent_filter</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointUserAgentFilter" title="ngrok.datatypes.EndpointUserAgentFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointUserAgentFilter</span></code></a>) – </p></li>
-<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the traffic policy associated with this edge or null</p></li>
+<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the Traffic Policy associated with this edge or null</p></li>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-https-routes-create">https://ngrok.com/docs/api#api-edges-https-routes-create</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgeshttpsroutes/create">https://ngrok.com/docs/api-reference/edgeshttpsroutes/create</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.HTTPSEdgeRoute" title="ngrok.datatypes.HTTPSEdgeRoute"><code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPSEdgeRoute</span></code></a></p>
@@ -310,7 +311,7 @@
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-https-routes-delete">https://ngrok.com/docs/api#api-edges-https-routes-delete</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete">https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -325,7 +326,7 @@
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-https-routes-get">https://ngrok.com/docs/api#api-edges-https-routes-get</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgeshttpsroutes/get">https://ngrok.com/docs/api-reference/edgeshttpsroutes/get</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.HTTPSEdgeRoute" title="ngrok.datatypes.HTTPSEdgeRoute"><code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPSEdgeRoute</span></code></a></p>
@@ -358,11 +359,11 @@
 <li><p><strong>oidc</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointOIDC" title="ngrok.datatypes.EndpointOIDC"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointOIDC</span></code></a>) – oidc module configuration or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></li>
 <li><p><strong>websocket_tcp_converter</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointWebsocketTCPConverter" title="ngrok.datatypes.EndpointWebsocketTCPConverter"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointWebsocketTCPConverter</span></code></a>) – websocket to tcp adapter configuration or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></li>
 <li><p><strong>user_agent_filter</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointUserAgentFilter" title="ngrok.datatypes.EndpointUserAgentFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointUserAgentFilter</span></code></a>) – </p></li>
-<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the traffic policy associated with this edge or null</p></li>
+<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the Traffic Policy associated with this edge or null</p></li>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-https-routes-update">https://ngrok.com/docs/api#api-edges-https-routes-update</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgeshttpsroutes/update">https://ngrok.com/docs/api-reference/edgeshttpsroutes/update</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.HTTPSEdgeRoute" title="ngrok.datatypes.HTTPSEdgeRoute"><code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPSEdgeRoute</span></code></a></p>

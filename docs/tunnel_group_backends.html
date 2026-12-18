@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="abuse_reports.html">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -273,11 +274,11 @@ a label selector.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>description</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – human-readable description of this backend. Optional</p></li>
 <li><p><strong>metadata</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – arbitrary user-defined machine-readable data of this backend. Optional</p></li>
-<li><p><strong>labels</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]) – labels to watch for tunnels on, e.g. app-&gt;foo, dc-&gt;bar</p></li>
+<li><p><strong>labels</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]) – labels to watch for tunnels on, for example app-&gt;foo, dc-&gt;bar</p></li>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-tunnel-group-backends-create">https://ngrok.com/docs/api#api-tunnel-group-backends-create</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/tunnelgroupbackends/create">https://ngrok.com/docs/api-reference/tunnelgroupbackends/create</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TunnelGroupBackend" title="ngrok.datatypes.TunnelGroupBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">TunnelGroupBackend</span></code></a></p>
@@ -294,7 +295,7 @@ a label selector.</p>
 <dd class="field-odd"><p><strong>id</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – a resource identifier</p>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-tunnel-group-backends-delete">https://ngrok.com/docs/api#api-tunnel-group-backends-delete</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete">https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -306,7 +307,7 @@ a label selector.</p>
 <dd class="field-odd"><p><strong>id</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – a resource identifier</p>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-tunnel-group-backends-get">https://ngrok.com/docs/api#api-tunnel-group-backends-get</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/tunnelgroupbackends/get">https://ngrok.com/docs/api-reference/tunnelgroupbackends/get</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TunnelGroupBackend" title="ngrok.datatypes.TunnelGroupBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">TunnelGroupBackend</span></code></a></p>
@@ -326,7 +327,7 @@ a label selector.</p>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-tunnel-group-backends-list">https://ngrok.com/docs/api#api-tunnel-group-backends-list</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/tunnelgroupbackends/list">https://ngrok.com/docs/api-reference/tunnelgroupbackends/list</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TunnelGroupBackendList" title="ngrok.datatypes.TunnelGroupBackendList"><code class="xref py py-class docutils literal notranslate"><span class="pre">TunnelGroupBackendList</span></code></a></p>
@@ -344,11 +345,11 @@ a label selector.</p>
 <li><p><strong>id</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – </p></li>
 <li><p><strong>description</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – human-readable description of this backend. Optional</p></li>
 <li><p><strong>metadata</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – arbitrary user-defined machine-readable data of this backend. Optional</p></li>
-<li><p><strong>labels</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]) – labels to watch for tunnels on, e.g. app-&gt;foo, dc-&gt;bar</p></li>
+<li><p><strong>labels</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]) – labels to watch for tunnels on, for example app-&gt;foo, dc-&gt;bar</p></li>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-tunnel-group-backends-update">https://ngrok.com/docs/api#api-tunnel-group-backends-update</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/tunnelgroupbackends/update">https://ngrok.com/docs/api-reference/tunnelgroupbackends/update</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TunnelGroupBackend" title="ngrok.datatypes.TunnelGroupBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">TunnelGroupBackend</span></code></a></p>

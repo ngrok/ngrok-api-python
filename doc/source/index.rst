@@ -23,7 +23,7 @@ Quickstart Example
 ------------------
 
 After you've installed the package, you'll need an API key. Create one on the
-`API Keys page of your ngrok dashboard <https://dashboard.ngrok.com/api/keys>`_.
+`API Keys page of your ngrok dashboard <https://dashboard.ngrok.com/api-keys>`_.
 
 In your application's code, construct an :class:`~ngrok.Client` object
 with the API key. API services can be accessed as properties of the client
@@ -124,6 +124,7 @@ API Reference
   :caption: Services
 
   abuse_reports
+  personal_access_tokens
   agent_ingresses
   api_keys
   application_sessions

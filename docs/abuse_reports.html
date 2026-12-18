@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
-<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Agent Ingresses" href="agent_ingresses.html" /><link rel="prev" title="Errors" href="errors.html" />
+<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Access Tokens" href="personal_access_tokens.html" /><link rel="prev" title="Errors" href="errors.html" />
 
     <!-- Generated with Sphinx 6.2.0 and Furo 2022.12.07 -->
         <title>Abuse Reports - ngrok-api documentation</title>
@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul class="current">
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -267,7 +268,7 @@ ngrok that violate ngrok’s terms of service.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="ngrok.services.AbuseReportsClient.create">
 <span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">urls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/services.html#AbuseReportsClient.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.services.AbuseReportsClient.create" title="Permalink to this definition">#</a></dt>
-<dd><p>Creates a new abuse report which will be reviewed by our system and abuse response team. This API is only available to authorized accounts. Contact <a class="reference external" href="mailto:abuse&#37;&#52;&#48;ngrok&#46;com">abuse<span>&#64;</span>ngrok<span>&#46;</span>com</a> to request access</p>
+<dd><p>Creates a new abuse report which will be reviewed by the ngrok abuse system and response team. This API is only available to authorized accounts. Contact <a class="reference external" href="mailto:abuse&#37;&#52;&#48;ngrok&#46;com">abuse<span>&#64;</span>ngrok<span>&#46;</span>com</a> to request access</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -276,7 +277,7 @@ ngrok that violate ngrok’s terms of service.</p>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-abuse-reports-create">https://ngrok.com/docs/api#api-abuse-reports-create</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/abusereports/create">https://ngrok.com/docs/api-reference/abusereports/create</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.AbuseReport" title="ngrok.datatypes.AbuseReport"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbuseReport</span></code></a></p>
@@ -293,7 +294,7 @@ ngrok that violate ngrok’s terms of service.</p>
 <dd class="field-odd"><p><strong>id</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – a resource identifier</p>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-abuse-reports-get">https://ngrok.com/docs/api#api-abuse-reports-get</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/abusereports/get">https://ngrok.com/docs/api-reference/abusereports/get</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.AbuseReport" title="ngrok.datatypes.AbuseReport"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbuseReport</span></code></a></p>
@@ -310,12 +311,12 @@ ngrok that violate ngrok’s terms of service.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="agent_ingresses.html">
+          <a class="next-page" href="personal_access_tokens.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Agent Ingresses</div>
+                <div class="title">Access Tokens</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

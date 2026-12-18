@@ -23,12 +23,12 @@ class AbuseReportsClient(object):
         urls: Sequence[str],
         metadata: str = "",
     ) -> AbuseReport:
-        """Creates a new abuse report which will be reviewed by our system and abuse response team. This API is only available to authorized accounts. Contact abuse@ngrok.com to request access
+        """Creates a new abuse report which will be reviewed by the ngrok abuse system and response team. This API is only available to authorized accounts. Contact abuse@ngrok.com to request access
 
         :param urls: a list of URLs containing suspected abusive content
         :param metadata: arbitrary user-defined data about this abuse report. Optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-abuse-reports-create
+        https://ngrok.com/docs/api-reference/abusereports/create
         """
         path = "/abuse_reports"
         body_arg = dict(
@@ -46,7 +46,7 @@ class AbuseReportsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-abuse-reports-get
+        https://ngrok.com/docs/api-reference/abusereports/get
         """
         path = "/abuse_reports/{id}"
         path = path.format(
@@ -55,6 +55,143 @@ class AbuseReportsClient(object):
         body_arg = None
         result = self._client.http_client.get(path, body_arg)
         return AbuseReport(self._client, result)
+
+
+class PersonalAccessTokensClient(object):
+    """Access tokens are scoped bearer credentials for the ngrok agent, the ngrok
+    API, and the ngrok MCP server. A token acts as its owner, a user or a
+    service user, and can use only its scopes, and only while the owner's
+    current role still grants them. The token value is returned only when it
+    is created; store it securely."""
+
+    def __init__(self, client):
+        self._client = client
+
+    def create(
+        self,
+        description: str = "",
+        expires_at: datetime = None,
+        scopes: Sequence[str] = [],
+        acl: Sequence[str] = [],
+    ) -> PersonalAccessToken:
+        """Create a new access token. The token value is returned only in this response and can't be retrieved later. If you lose it, create a new token.
+
+        :param description: human-readable description of this token. Optional, max 255 bytes.
+        :param expires_at: optional expiration time for this token. If unset the token does not expire.
+        :param scopes: scopes this token can use, for example ``["endpoints:read"]``. Each must be a scope you can grant.
+        :param acl: optional rules that limit what this token can reach. ``bind:`` rules limit the endpoints its agent can start. ``traffic_policy:deny`` stops its agent from setting a traffic policy. The acl doesn't limit the API calls the token's scopes allow.
+
+        https://ngrok.com/docs/api-reference/personalaccesstokens/create
+        """
+        path = "/access_tokens"
+        body_arg = dict(
+            description=description,
+            expires_at=expires_at,
+            scopes=scopes,
+            acl=acl,
+        )
+        result = self._client.http_client.post(path, body_arg)
+        return PersonalAccessToken(self._client, result)
+
+    def delete(
+        self,
+        id: str,
+    ):
+        """Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request. Agents that connected with the token disconnect when it stops working, and they cannot reconnect with it.
+
+        :param id: a resource identifier
+
+        https://ngrok.com/docs/api-reference/personalaccesstokens/delete
+        """
+        path = "/access_tokens/{id}"
+        path = path.format(
+            id=id,
+        )
+        body_arg = None
+        self._client.http_client.delete(path, body_arg)
+
+    def revoke(
+        self,
+        id: str,
+    ):
+        """Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses. Agents that connected with the token disconnect when it stops working, and they cannot reconnect with it.
+
+        :param id: a resource identifier
+
+        https://ngrok.com/docs/api-reference/personalaccesstokens/revoke
+        """
+        path = "/access_tokens/{id}/revoke"
+        path = path.format(
+            id=id,
+        )
+        body_arg = None
+        self._client.http_client.post(path, body_arg)
+
+    def get(
+        self,
+        id: str,
+    ) -> PersonalAccessToken:
+        """Get an access token by ID.
+
+        :param id: a resource identifier
+
+        https://ngrok.com/docs/api-reference/personalaccesstokens/get
+        """
+        path = "/access_tokens/{id}"
+        path = path.format(
+            id=id,
+        )
+        body_arg = None
+        result = self._client.http_client.get(path, body_arg)
+        return PersonalAccessToken(self._client, result)
+
+    def list(
+        self,
+        before_id: str = None,
+        limit: str = None,
+        filter: str = None,
+    ) -> PersonalAccessTokenList:
+        """List all access tokens for this account
+
+        :param before_id: Expects a resource ID as its input. Returns earlier entries in the result set, sorted by ID.
+        :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
+        :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
+
+        https://ngrok.com/docs/api-reference/personalaccesstokens/list
+        """
+        path = "/access_tokens"
+        body_arg = dict(
+            before_id=before_id,
+            limit=limit,
+            filter=filter,
+        )
+        result = self._client.http_client.get(path, body_arg)
+        return PersonalAccessTokenList(self._client, result)
+
+    def update(
+        self,
+        id: str,
+        description: str = None,
+        scopes: Sequence[str] = None,
+    ) -> PersonalAccessToken:
+        """Update the description or scopes of an access token by ID.
+
+        :param id: unique identifier of the access token to update
+        :param description: human-readable description of this token. Optional, max 255 bytes.
+        :param scopes: replaces the token's scopes. Omit to keep them.
+
+        https://ngrok.com/docs/api-reference/personalaccesstokens/update
+        """
+        path = "/access_tokens/{id}"
+        path = path.format(
+            id=id,
+        )
+        body_arg = dict(
+            description=description,
+            scopes=scopes,
+        )
+        result = self._client.http_client.patch(path, body_arg)
+        return PersonalAccessToken(self._client, result)
 
 
 class AgentIngressesClient(object):
@@ -75,7 +212,7 @@ class AgentIngressesClient(object):
         :param domain: the domain that you own to be used as the base domain name to generate regional agent ingress domains.
         :param certificate_management_policy: configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional.
 
-        https://ngrok.com/docs/api#api-agent-ingresses-create
+        https://ngrok.com/docs/api-reference/agentingresses/create
         """
         path = "/agent_ingresses"
         body_arg = dict(
@@ -95,7 +232,7 @@ class AgentIngressesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-agent-ingresses-delete
+        https://ngrok.com/docs/api-reference/agentingresses/delete
         """
         path = "/agent_ingresses/{id}"
         path = path.format(
@@ -112,7 +249,7 @@ class AgentIngressesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-agent-ingresses-get
+        https://ngrok.com/docs/api-reference/agentingresses/get
         """
         path = "/agent_ingresses/{id}"
         path = path.format(
@@ -134,7 +271,7 @@ class AgentIngressesClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-agent-ingresses-list
+        https://ngrok.com/docs/api-reference/agentingresses/list
         """
         path = "/agent_ingresses"
         body_arg = dict(
@@ -159,7 +296,7 @@ class AgentIngressesClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this Agent Ingress. optional, max 4096 bytes
         :param certificate_management_policy: configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional.
 
-        https://ngrok.com/docs/api#api-agent-ingresses-update
+        https://ngrok.com/docs/api-reference/agentingresses/update
         """
         path = "/agent_ingresses/{id}"
         path = path.format(
@@ -178,7 +315,7 @@ class APIKeysClient(object):
     """API Keys are used to authenticate to the `ngrok
     API <https://ngrok.com/docs/api#authentication>`_. You may use the API itself
     to provision and manage API Keys but you'll need to provision your first API
-    key from the `API Keys page <https://dashboard.ngrok.com/api/keys>`_ on your
+    key from the `API Keys page <https://dashboard.ngrok.com/api-keys>`_ on your
     ngrok.com dashboard."""
 
     def __init__(self, client):
@@ -196,7 +333,7 @@ class APIKeysClient(object):
         :param metadata: arbitrary user-defined data of this API key. optional, max 4096 bytes
         :param owner_id: If supplied at credential creation, ownership will be assigned to the specified User or Bot. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Bot.
 
-        https://ngrok.com/docs/api#api-api-keys-create
+        https://ngrok.com/docs/api-reference/apikeys/create
         """
         path = "/api_keys"
         body_arg = dict(
@@ -215,7 +352,7 @@ class APIKeysClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-api-keys-delete
+        https://ngrok.com/docs/api-reference/apikeys/delete
         """
         path = "/api_keys/{id}"
         path = path.format(
@@ -232,7 +369,7 @@ class APIKeysClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-api-keys-get
+        https://ngrok.com/docs/api-reference/apikeys/get
         """
         path = "/api_keys/{id}"
         path = path.format(
@@ -254,7 +391,7 @@ class APIKeysClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-api-keys-list
+        https://ngrok.com/docs/api-reference/apikeys/list
         """
         path = "/api_keys"
         body_arg = dict(
@@ -277,7 +414,7 @@ class APIKeysClient(object):
         :param description: human-readable description of what uses the API key to authenticate. optional, max 255 bytes.
         :param metadata: arbitrary user-defined data of this API key. optional, max 4096 bytes
 
-        https://ngrok.com/docs/api#api-api-keys-update
+        https://ngrok.com/docs/api-reference/apikeys/update
         """
         path = "/api_keys/{id}"
         path = path.format(
@@ -303,7 +440,7 @@ class ApplicationSessionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-application-sessions-get
+        https://ngrok.com/docs/api-reference/applicationsessions/get
         """
         path = "/app/sessions/{id}"
         path = path.format(
@@ -321,7 +458,7 @@ class ApplicationSessionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-application-sessions-delete
+        https://ngrok.com/docs/api-reference/applicationsessions/delete
         """
         path = "/app/sessions/{id}"
         path = path.format(
@@ -340,7 +477,7 @@ class ApplicationSessionsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-application-sessions-list
+        https://ngrok.com/docs/api-reference/applicationsessions/list
         """
         path = "/app/sessions"
         body_arg = dict(
@@ -363,7 +500,7 @@ class ApplicationUsersClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-application-users-get
+        https://ngrok.com/docs/api-reference/applicationusers/get
         """
         path = "/app/users/{id}"
         path = path.format(
@@ -381,7 +518,7 @@ class ApplicationUsersClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-application-users-delete
+        https://ngrok.com/docs/api-reference/applicationusers/delete
         """
         path = "/app/users/{id}"
         path = path.format(
@@ -400,7 +537,7 @@ class ApplicationUsersClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-application-users-list
+        https://ngrok.com/docs/api-reference/applicationusers/list
         """
         path = "/app/users"
         body_arg = dict(
@@ -431,7 +568,7 @@ class TunnelSessionsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-tunnel-sessions-list
+        https://ngrok.com/docs/api-reference/tunnelsessions/list
         """
         path = "/tunnel_sessions"
         body_arg = dict(
@@ -450,7 +587,7 @@ class TunnelSessionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tunnel-sessions-get
+        https://ngrok.com/docs/api-reference/tunnelsessions/get
         """
         path = "/tunnel_sessions/{id}"
         path = path.format(
@@ -468,7 +605,7 @@ class TunnelSessionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tunnel-sessions-restart
+        https://ngrok.com/docs/api-reference/tunnelsessions/restart
         """
         path = "/tunnel_sessions/{id}/restart"
         path = path.format(
@@ -485,7 +622,7 @@ class TunnelSessionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tunnel-sessions-stop
+        https://ngrok.com/docs/api-reference/tunnelsessions/stop
         """
         path = "/tunnel_sessions/{id}/stop"
         path = path.format(
@@ -502,7 +639,7 @@ class TunnelSessionsClient(object):
 
         :param id:
 
-        https://ngrok.com/docs/api#api-tunnel-sessions-update
+        https://ngrok.com/docs/api-reference/tunnelsessions/update
         """
         path = "/tunnel_sessions/{id}/update"
         path = path.format(
@@ -533,7 +670,7 @@ class FailoverBackendsClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this backend. Optional
         :param backends: the ids of the child backends in order
 
-        https://ngrok.com/docs/api#api-failover-backends-create
+        https://ngrok.com/docs/api-reference/failoverbackends/create
         """
         path = "/backends/failover"
         body_arg = dict(
@@ -552,7 +689,7 @@ class FailoverBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-failover-backends-delete
+        https://ngrok.com/docs/api-reference/failoverbackends/delete
         """
         path = "/backends/failover/{id}"
         path = path.format(
@@ -569,7 +706,7 @@ class FailoverBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-failover-backends-get
+        https://ngrok.com/docs/api-reference/failoverbackends/get
         """
         path = "/backends/failover/{id}"
         path = path.format(
@@ -589,7 +726,7 @@ class FailoverBackendsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-failover-backends-list
+        https://ngrok.com/docs/api-reference/failoverbackends/list
         """
         path = "/backends/failover"
         body_arg = dict(
@@ -613,7 +750,7 @@ class FailoverBackendsClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this backend. Optional
         :param backends: the ids of the child backends in order
 
-        https://ngrok.com/docs/api#api-failover-backends-update
+        https://ngrok.com/docs/api-reference/failoverbackends/update
         """
         path = "/backends/failover/{id}"
         path = path.format(
@@ -648,7 +785,7 @@ class HTTPResponseBackendsClient(object):
         :param headers: headers to return
         :param status_code: status code to return
 
-        https://ngrok.com/docs/api#api-http-response-backends-create
+        https://ngrok.com/docs/api-reference/httpresponsebackends/create
         """
         path = "/backends/http_response"
         body_arg = dict(
@@ -669,7 +806,7 @@ class HTTPResponseBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-http-response-backends-delete
+        https://ngrok.com/docs/api-reference/httpresponsebackends/delete
         """
         path = "/backends/http_response/{id}"
         path = path.format(
@@ -686,7 +823,7 @@ class HTTPResponseBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-http-response-backends-get
+        https://ngrok.com/docs/api-reference/httpresponsebackends/get
         """
         path = "/backends/http_response/{id}"
         path = path.format(
@@ -706,7 +843,7 @@ class HTTPResponseBackendsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-http-response-backends-list
+        https://ngrok.com/docs/api-reference/httpresponsebackends/list
         """
         path = "/backends/http_response"
         body_arg = dict(
@@ -734,7 +871,7 @@ class HTTPResponseBackendsClient(object):
         :param headers: headers to return
         :param status_code: status code to return
 
-        https://ngrok.com/docs/api#api-http-response-backends-update
+        https://ngrok.com/docs/api-reference/httpresponsebackends/update
         """
         path = "/backends/http_response/{id}"
         path = path.format(
@@ -772,7 +909,7 @@ class StaticBackendsClient(object):
         :param address: the address to forward to
         :param tls: tls configuration to use
 
-        https://ngrok.com/docs/api#api-static-backends-create
+        https://ngrok.com/docs/api-reference/staticbackends/create
         """
         path = "/backends/static"
         body_arg = dict(
@@ -792,7 +929,7 @@ class StaticBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-static-backends-delete
+        https://ngrok.com/docs/api-reference/staticbackends/delete
         """
         path = "/backends/static/{id}"
         path = path.format(
@@ -809,7 +946,7 @@ class StaticBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-static-backends-get
+        https://ngrok.com/docs/api-reference/staticbackends/get
         """
         path = "/backends/static/{id}"
         path = path.format(
@@ -829,7 +966,7 @@ class StaticBackendsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-static-backends-list
+        https://ngrok.com/docs/api-reference/staticbackends/list
         """
         path = "/backends/static"
         body_arg = dict(
@@ -855,7 +992,7 @@ class StaticBackendsClient(object):
         :param address: the address to forward to
         :param tls: tls configuration to use
 
-        https://ngrok.com/docs/api#api-static-backends-update
+        https://ngrok.com/docs/api-reference/staticbackends/update
         """
         path = "/backends/static/{id}"
         path = path.format(
@@ -888,9 +1025,9 @@ class TunnelGroupBackendsClient(object):
 
         :param description: human-readable description of this backend. Optional
         :param metadata: arbitrary user-defined machine-readable data of this backend. Optional
-        :param labels: labels to watch for tunnels on, e.g. app->foo, dc->bar
+        :param labels: labels to watch for tunnels on, for example app->foo, dc->bar
 
-        https://ngrok.com/docs/api#api-tunnel-group-backends-create
+        https://ngrok.com/docs/api-reference/tunnelgroupbackends/create
         """
         path = "/backends/tunnel_group"
         body_arg = dict(
@@ -909,7 +1046,7 @@ class TunnelGroupBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tunnel-group-backends-delete
+        https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete
         """
         path = "/backends/tunnel_group/{id}"
         path = path.format(
@@ -926,7 +1063,7 @@ class TunnelGroupBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tunnel-group-backends-get
+        https://ngrok.com/docs/api-reference/tunnelgroupbackends/get
         """
         path = "/backends/tunnel_group/{id}"
         path = path.format(
@@ -946,7 +1083,7 @@ class TunnelGroupBackendsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-tunnel-group-backends-list
+        https://ngrok.com/docs/api-reference/tunnelgroupbackends/list
         """
         path = "/backends/tunnel_group"
         body_arg = dict(
@@ -968,9 +1105,9 @@ class TunnelGroupBackendsClient(object):
         :param id:
         :param description: human-readable description of this backend. Optional
         :param metadata: arbitrary user-defined machine-readable data of this backend. Optional
-        :param labels: labels to watch for tunnels on, e.g. app->foo, dc->bar
+        :param labels: labels to watch for tunnels on, for example app->foo, dc->bar
 
-        https://ngrok.com/docs/api#api-tunnel-group-backends-update
+        https://ngrok.com/docs/api-reference/tunnelgroupbackends/update
         """
         path = "/backends/tunnel_group/{id}"
         path = path.format(
@@ -1006,7 +1143,7 @@ class WeightedBackendsClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this backend. Optional
         :param backends: the ids of the child backends to their weights [0-10000]
 
-        https://ngrok.com/docs/api#api-weighted-backends-create
+        https://ngrok.com/docs/api-reference/weightedbackends/create
         """
         path = "/backends/weighted"
         body_arg = dict(
@@ -1025,7 +1162,7 @@ class WeightedBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-weighted-backends-delete
+        https://ngrok.com/docs/api-reference/weightedbackends/delete
         """
         path = "/backends/weighted/{id}"
         path = path.format(
@@ -1042,7 +1179,7 @@ class WeightedBackendsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-weighted-backends-get
+        https://ngrok.com/docs/api-reference/weightedbackends/get
         """
         path = "/backends/weighted/{id}"
         path = path.format(
@@ -1062,7 +1199,7 @@ class WeightedBackendsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-weighted-backends-list
+        https://ngrok.com/docs/api-reference/weightedbackends/list
         """
         path = "/backends/weighted"
         body_arg = dict(
@@ -1086,7 +1223,7 @@ class WeightedBackendsClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this backend. Optional
         :param backends: the ids of the child backends to their weights [0-10000]
 
-        https://ngrok.com/docs/api#api-weighted-backends-update
+        https://ngrok.com/docs/api-reference/weightedbackends/update
         """
         path = "/backends/weighted/{id}"
         path = path.format(
@@ -1112,10 +1249,10 @@ class BotUsersClient(object):
     ) -> BotUser:
         """Create a new bot user
 
-        :param name: human-readable name used to identify the bot
-        :param active: whether or not the bot is active
+        :param name: human-readable name used to identify the service user
+        :param active: whether or not the service user is active
 
-        https://ngrok.com/docs/api#api-bot-users-create
+        https://ngrok.com/docs/api-reference/botusers/create
         """
         path = "/bot_users"
         body_arg = dict(
@@ -1133,7 +1270,7 @@ class BotUsersClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-bot-users-delete
+        https://ngrok.com/docs/api-reference/botusers/delete
         """
         path = "/bot_users/{id}"
         path = path.format(
@@ -1150,7 +1287,7 @@ class BotUsersClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-bot-users-get
+        https://ngrok.com/docs/api-reference/botusers/get
         """
         path = "/bot_users/{id}"
         path = path.format(
@@ -1170,7 +1307,7 @@ class BotUsersClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-bot-users-list
+        https://ngrok.com/docs/api-reference/botusers/list
         """
         path = "/bot_users"
         body_arg = dict(
@@ -1189,10 +1326,10 @@ class BotUsersClient(object):
         """Update attributes of a bot user by ID.
 
         :param id:
-        :param name: human-readable name used to identify the bot
-        :param active: whether or not the bot is active
+        :param name: human-readable name used to identify the service user
+        :param active: whether or not the service user is active
 
-        https://ngrok.com/docs/api#api-bot-users-update
+        https://ngrok.com/docs/api-reference/botusers/update
         """
         path = "/bot_users/{id}"
         path = path.format(
@@ -1228,7 +1365,7 @@ class CertificateAuthoritiesClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this Certificate Authority. optional, max 4096 bytes.
         :param ca_pem: raw PEM of the Certificate Authority
 
-        https://ngrok.com/docs/api#api-certificate-authorities-create
+        https://ngrok.com/docs/api-reference/certificateauthorities/create
         """
         path = "/certificate_authorities"
         body_arg = dict(
@@ -1247,7 +1384,7 @@ class CertificateAuthoritiesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-certificate-authorities-delete
+        https://ngrok.com/docs/api-reference/certificateauthorities/delete
         """
         path = "/certificate_authorities/{id}"
         path = path.format(
@@ -1264,7 +1401,7 @@ class CertificateAuthoritiesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-certificate-authorities-get
+        https://ngrok.com/docs/api-reference/certificateauthorities/get
         """
         path = "/certificate_authorities/{id}"
         path = path.format(
@@ -1286,7 +1423,7 @@ class CertificateAuthoritiesClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-certificate-authorities-list
+        https://ngrok.com/docs/api-reference/certificateauthorities/list
         """
         path = "/certificate_authorities"
         body_arg = dict(
@@ -1309,7 +1446,7 @@ class CertificateAuthoritiesClient(object):
         :param description: human-readable description of this Certificate Authority. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this Certificate Authority. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-certificate-authorities-update
+        https://ngrok.com/docs/api-reference/certificateauthorities/update
         """
         path = "/certificate_authorities/{id}"
         path = path.format(
@@ -1343,10 +1480,10 @@ class CredentialsClient(object):
 
         :param description: human-readable description of who or what will use the credential to authenticate. Optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this credential. Optional, max 4096 bytes.
-        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
         :param owner_id: If supplied at credential creation, ownership will be assigned to the specified User or Service User. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Service User. Accepts one of: User ID, User email, or SCIM User ID.
 
-        https://ngrok.com/docs/api#api-credentials-create
+        https://ngrok.com/docs/api-reference/credentials/create
         """
         path = "/credentials"
         body_arg = dict(
@@ -1366,7 +1503,7 @@ class CredentialsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-credentials-delete
+        https://ngrok.com/docs/api-reference/credentials/delete
         """
         path = "/credentials/{id}"
         path = path.format(
@@ -1383,7 +1520,7 @@ class CredentialsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-credentials-get
+        https://ngrok.com/docs/api-reference/credentials/get
         """
         path = "/credentials/{id}"
         path = path.format(
@@ -1405,7 +1542,7 @@ class CredentialsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-credentials-list
+        https://ngrok.com/docs/api-reference/credentials/list
         """
         path = "/credentials"
         body_arg = dict(
@@ -1428,9 +1565,9 @@ class CredentialsClient(object):
         :param id:
         :param description: human-readable description of who or what will use the credential to authenticate. Optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this credential. Optional, max 4096 bytes.
-        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
 
-        https://ngrok.com/docs/api#api-credentials-update
+        https://ngrok.com/docs/api-reference/credentials/update
         """
         path = "/credentials/{id}"
         path = path.format(
@@ -1489,9 +1626,9 @@ class EdgesHTTPSRoutesClient(object):
         :param oidc: oidc module configuration or ``null``
         :param websocket_tcp_converter: websocket to tcp adapter configuration or ``null``
         :param user_agent_filter:
-        :param traffic_policy: the traffic policy associated with this edge or null
+        :param traffic_policy: the Traffic Policy associated with this edge or null
 
-        https://ngrok.com/docs/api#api-edges-https-routes-create
+        https://ngrok.com/docs/api-reference/edgeshttpsroutes/create
         """
         path = "/edges/https/{edge_id}/routes"
         path = path.format(
@@ -1529,7 +1666,7 @@ class EdgesHTTPSRoutesClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edges-https-routes-get
+        https://ngrok.com/docs/api-reference/edgeshttpsroutes/get
         """
         path = "/edges/https/{edge_id}/routes/{id}"
         path = path.format(
@@ -1582,9 +1719,9 @@ class EdgesHTTPSRoutesClient(object):
         :param oidc: oidc module configuration or ``null``
         :param websocket_tcp_converter: websocket to tcp adapter configuration or ``null``
         :param user_agent_filter:
-        :param traffic_policy: the traffic policy associated with this edge or null
+        :param traffic_policy: the Traffic Policy associated with this edge or null
 
-        https://ngrok.com/docs/api#api-edges-https-routes-update
+        https://ngrok.com/docs/api-reference/edgeshttpsroutes/update
         """
         path = "/edges/https/{edge_id}/routes/{id}"
         path = path.format(
@@ -1623,7 +1760,7 @@ class EdgesHTTPSRoutesClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edges-https-routes-delete
+        https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}"
         path = path.format(
@@ -1654,7 +1791,7 @@ class EdgesHTTPSClient(object):
         :param mutual_tls: edge modules
         :param tls_termination:
 
-        https://ngrok.com/docs/api#api-edges-https-create
+        https://ngrok.com/docs/api-reference/edgeshttps/create
         """
         path = "/edges/https"
         body_arg = dict(
@@ -1675,7 +1812,7 @@ class EdgesHTTPSClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-edges-https-get
+        https://ngrok.com/docs/api-reference/edgeshttps/get
         """
         path = "/edges/https/{id}"
         path = path.format(
@@ -1695,7 +1832,7 @@ class EdgesHTTPSClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-edges-https-list
+        https://ngrok.com/docs/api-reference/edgeshttps/list
         """
         path = "/edges/https"
         body_arg = dict(
@@ -1723,7 +1860,7 @@ class EdgesHTTPSClient(object):
         :param mutual_tls: edge modules
         :param tls_termination:
 
-        https://ngrok.com/docs/api#api-edges-https-update
+        https://ngrok.com/docs/api-reference/edgeshttps/update
         """
         path = "/edges/https/{id}"
         path = path.format(
@@ -1747,7 +1884,7 @@ class EdgesHTTPSClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-edges-https-delete
+        https://ngrok.com/docs/api-reference/edgeshttps/delete
         """
         path = "/edges/https/{id}"
         path = path.format(
@@ -1771,7 +1908,7 @@ class HTTPSEdgeMutualTLSModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-https-edge-mutual-tls-module-replace
+        https://ngrok.com/docs/api-reference/httpsedgemutualtlsmodule/replace
         """
         path = "/edges/https/{id}/mutual_tls"
         path = path.format(
@@ -1789,7 +1926,7 @@ class HTTPSEdgeMutualTLSModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-https-edge-mutual-tls-module-get
+        https://ngrok.com/docs/api-reference/httpsedgemutualtlsmodule/get
         """
         path = "/edges/https/{id}/mutual_tls"
         path = path.format(
@@ -1807,7 +1944,7 @@ class HTTPSEdgeMutualTLSModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-https-edge-mutual-tls-module-delete
+        https://ngrok.com/docs/api-reference/httpsedgemutualtlsmodule/delete
         """
         path = "/edges/https/{id}/mutual_tls"
         path = path.format(
@@ -1831,7 +1968,7 @@ class HTTPSEdgeTLSTerminationModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-https-edge-tls-termination-module-replace
+        https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/replace
         """
         path = "/edges/https/{id}/tls_termination"
         path = path.format(
@@ -1849,7 +1986,7 @@ class HTTPSEdgeTLSTerminationModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-https-edge-tls-termination-module-get
+        https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/get
         """
         path = "/edges/https/{id}/tls_termination"
         path = path.format(
@@ -1867,7 +2004,7 @@ class HTTPSEdgeTLSTerminationModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-https-edge-tls-termination-module-delete
+        https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/delete
         """
         path = "/edges/https/{id}/tls_termination"
         path = path.format(
@@ -1893,7 +2030,7 @@ class EdgeRouteBackendModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-backend-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutebackendmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/backend"
         path = path.format(
@@ -1914,7 +2051,7 @@ class EdgeRouteBackendModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-backend-module-get
+        https://ngrok.com/docs/api-reference/edgeroutebackendmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/backend"
         path = path.format(
@@ -1935,7 +2072,7 @@ class EdgeRouteBackendModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-backend-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutebackendmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/backend"
         path = path.format(
@@ -1962,7 +2099,7 @@ class EdgeRouteIPRestrictionModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-replace
+        https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/ip_restriction"
         path = path.format(
@@ -1983,7 +2120,7 @@ class EdgeRouteIPRestrictionModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-get
+        https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/ip_restriction"
         path = path.format(
@@ -2004,7 +2141,7 @@ class EdgeRouteIPRestrictionModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-delete
+        https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/ip_restriction"
         path = path.format(
@@ -2031,7 +2168,7 @@ class EdgeRouteRequestHeadersModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-request-headers-module-replace
+        https://ngrok.com/docs/api-reference/edgerouterequestheadersmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/request_headers"
         path = path.format(
@@ -2052,7 +2189,7 @@ class EdgeRouteRequestHeadersModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-request-headers-module-get
+        https://ngrok.com/docs/api-reference/edgerouterequestheadersmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/request_headers"
         path = path.format(
@@ -2073,7 +2210,7 @@ class EdgeRouteRequestHeadersModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-request-headers-module-delete
+        https://ngrok.com/docs/api-reference/edgerouterequestheadersmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/request_headers"
         path = path.format(
@@ -2100,7 +2237,7 @@ class EdgeRouteResponseHeadersModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-response-headers-module-replace
+        https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/response_headers"
         path = path.format(
@@ -2121,7 +2258,7 @@ class EdgeRouteResponseHeadersModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-response-headers-module-get
+        https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/response_headers"
         path = path.format(
@@ -2142,7 +2279,7 @@ class EdgeRouteResponseHeadersModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-response-headers-module-delete
+        https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/response_headers"
         path = path.format(
@@ -2169,7 +2306,7 @@ class EdgeRouteCompressionModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-compression-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutecompressionmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/compression"
         path = path.format(
@@ -2190,7 +2327,7 @@ class EdgeRouteCompressionModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-compression-module-get
+        https://ngrok.com/docs/api-reference/edgeroutecompressionmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/compression"
         path = path.format(
@@ -2211,7 +2348,7 @@ class EdgeRouteCompressionModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-compression-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutecompressionmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/compression"
         path = path.format(
@@ -2238,7 +2375,7 @@ class EdgeRouteCircuitBreakerModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-circuit-breaker-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutecircuitbreakermodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/circuit_breaker"
         path = path.format(
@@ -2259,7 +2396,7 @@ class EdgeRouteCircuitBreakerModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-circuit-breaker-module-get
+        https://ngrok.com/docs/api-reference/edgeroutecircuitbreakermodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/circuit_breaker"
         path = path.format(
@@ -2280,7 +2417,7 @@ class EdgeRouteCircuitBreakerModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-circuit-breaker-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutecircuitbreakermodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/circuit_breaker"
         path = path.format(
@@ -2307,7 +2444,7 @@ class EdgeRouteWebhookVerificationModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/webhook_verification"
         path = path.format(
@@ -2328,7 +2465,7 @@ class EdgeRouteWebhookVerificationModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-get
+        https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/webhook_verification"
         path = path.format(
@@ -2349,7 +2486,7 @@ class EdgeRouteWebhookVerificationModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/webhook_verification"
         path = path.format(
@@ -2376,7 +2513,7 @@ class EdgeRouteOAuthModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-o-auth-module-replace
+        https://ngrok.com/docs/api-reference/edgerouteoauthmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/oauth"
         path = path.format(
@@ -2397,7 +2534,7 @@ class EdgeRouteOAuthModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-o-auth-module-get
+        https://ngrok.com/docs/api-reference/edgerouteoauthmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/oauth"
         path = path.format(
@@ -2418,7 +2555,7 @@ class EdgeRouteOAuthModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-o-auth-module-delete
+        https://ngrok.com/docs/api-reference/edgerouteoauthmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/oauth"
         path = path.format(
@@ -2445,7 +2582,7 @@ class EdgeRouteSAMLModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-saml-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutesamlmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/saml"
         path = path.format(
@@ -2466,7 +2603,7 @@ class EdgeRouteSAMLModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-saml-module-get
+        https://ngrok.com/docs/api-reference/edgeroutesamlmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/saml"
         path = path.format(
@@ -2487,7 +2624,7 @@ class EdgeRouteSAMLModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-saml-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutesamlmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/saml"
         path = path.format(
@@ -2514,7 +2651,7 @@ class EdgeRouteOIDCModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-oidc-module-replace
+        https://ngrok.com/docs/api-reference/edgerouteoidcmodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/oidc"
         path = path.format(
@@ -2535,7 +2672,7 @@ class EdgeRouteOIDCModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-oidc-module-get
+        https://ngrok.com/docs/api-reference/edgerouteoidcmodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/oidc"
         path = path.format(
@@ -2556,7 +2693,7 @@ class EdgeRouteOIDCModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-oidc-module-delete
+        https://ngrok.com/docs/api-reference/edgerouteoidcmodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/oidc"
         path = path.format(
@@ -2583,7 +2720,7 @@ class EdgeRouteWebsocketTCPConverterModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/websocket_tcp_converter"
         path = path.format(
@@ -2604,7 +2741,7 @@ class EdgeRouteWebsocketTCPConverterModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-get
+        https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/websocket_tcp_converter"
         path = path.format(
@@ -2625,7 +2762,7 @@ class EdgeRouteWebsocketTCPConverterModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/websocket_tcp_converter"
         path = path.format(
@@ -2652,7 +2789,7 @@ class EdgeRouteUserAgentFilterModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-replace
+        https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/user_agent_filter"
         path = path.format(
@@ -2673,7 +2810,7 @@ class EdgeRouteUserAgentFilterModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-get
+        https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/user_agent_filter"
         path = path.format(
@@ -2694,7 +2831,7 @@ class EdgeRouteUserAgentFilterModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-delete
+        https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/user_agent_filter"
         path = path.format(
@@ -2721,7 +2858,7 @@ class EdgeRouteTrafficPolicyModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-edge-route-traffic-policy-module-replace
+        https://ngrok.com/docs/api-reference/edgeroutetrafficpolicymodule/replace
         """
         path = "/edges/https/{edge_id}/routes/{id}/traffic_policy"
         path = path.format(
@@ -2742,7 +2879,7 @@ class EdgeRouteTrafficPolicyModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-traffic-policy-module-get
+        https://ngrok.com/docs/api-reference/edgeroutetrafficpolicymodule/get
         """
         path = "/edges/https/{edge_id}/routes/{id}/traffic_policy"
         path = path.format(
@@ -2763,7 +2900,7 @@ class EdgeRouteTrafficPolicyModuleClient(object):
         :param edge_id: unique identifier of this edge
         :param id: unique identifier of this edge route
 
-        https://ngrok.com/docs/api#api-edge-route-traffic-policy-module-delete
+        https://ngrok.com/docs/api-reference/edgeroutetrafficpolicymodule/delete
         """
         path = "/edges/https/{edge_id}/routes/{id}/traffic_policy"
         path = path.format(
@@ -2794,9 +2931,9 @@ class EdgesTCPClient(object):
         :param hostports: hostports served by this edge
         :param backend: edge modules
         :param ip_restriction:
-        :param traffic_policy: the traffic policy associated with this edge or null
+        :param traffic_policy: the Traffic Policy associated with this edge or null
 
-        https://ngrok.com/docs/api#api-edges-tcp-create
+        https://ngrok.com/docs/api-reference/edgestcp/create
         """
         path = "/edges/tcp"
         body_arg = dict(
@@ -2818,7 +2955,7 @@ class EdgesTCPClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-edges-tcp-get
+        https://ngrok.com/docs/api-reference/edgestcp/get
         """
         path = "/edges/tcp/{id}"
         path = path.format(
@@ -2838,7 +2975,7 @@ class EdgesTCPClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-edges-tcp-list
+        https://ngrok.com/docs/api-reference/edgestcp/list
         """
         path = "/edges/tcp"
         body_arg = dict(
@@ -2866,9 +3003,9 @@ class EdgesTCPClient(object):
         :param hostports: hostports served by this edge
         :param backend: edge modules
         :param ip_restriction:
-        :param traffic_policy: the traffic policy associated with this edge or null
+        :param traffic_policy: the Traffic Policy associated with this edge or null
 
-        https://ngrok.com/docs/api#api-edges-tcp-update
+        https://ngrok.com/docs/api-reference/edgestcp/update
         """
         path = "/edges/tcp/{id}"
         path = path.format(
@@ -2893,7 +3030,7 @@ class EdgesTCPClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-edges-tcp-delete
+        https://ngrok.com/docs/api-reference/edgestcp/delete
         """
         path = "/edges/tcp/{id}"
         path = path.format(
@@ -2917,7 +3054,7 @@ class TCPEdgeBackendModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tcp-edge-backend-module-replace
+        https://ngrok.com/docs/api-reference/tcpedgebackendmodule/replace
         """
         path = "/edges/tcp/{id}/backend"
         path = path.format(
@@ -2935,7 +3072,7 @@ class TCPEdgeBackendModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tcp-edge-backend-module-get
+        https://ngrok.com/docs/api-reference/tcpedgebackendmodule/get
         """
         path = "/edges/tcp/{id}/backend"
         path = path.format(
@@ -2953,7 +3090,7 @@ class TCPEdgeBackendModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tcp-edge-backend-module-delete
+        https://ngrok.com/docs/api-reference/tcpedgebackendmodule/delete
         """
         path = "/edges/tcp/{id}/backend"
         path = path.format(
@@ -2977,7 +3114,7 @@ class TCPEdgeIPRestrictionModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-replace
+        https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/replace
         """
         path = "/edges/tcp/{id}/ip_restriction"
         path = path.format(
@@ -2995,7 +3132,7 @@ class TCPEdgeIPRestrictionModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-get
+        https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/get
         """
         path = "/edges/tcp/{id}/ip_restriction"
         path = path.format(
@@ -3013,7 +3150,7 @@ class TCPEdgeIPRestrictionModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-delete
+        https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/delete
         """
         path = "/edges/tcp/{id}/ip_restriction"
         path = path.format(
@@ -3037,7 +3174,7 @@ class TCPEdgeTrafficPolicyModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-replace
+        https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/replace
         """
         path = "/edges/tcp/{id}/traffic_policy"
         path = path.format(
@@ -3055,7 +3192,7 @@ class TCPEdgeTrafficPolicyModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-get
+        https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/get
         """
         path = "/edges/tcp/{id}/traffic_policy"
         path = path.format(
@@ -3073,7 +3210,7 @@ class TCPEdgeTrafficPolicyModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-delete
+        https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/delete
         """
         path = "/edges/tcp/{id}/traffic_policy"
         path = path.format(
@@ -3107,9 +3244,9 @@ class EdgesTLSClient(object):
         :param ip_restriction:
         :param mutual_tls:
         :param tls_termination:
-        :param traffic_policy: the traffic policy associated with this edge or null
+        :param traffic_policy: the Traffic Policy associated with this edge or null
 
-        https://ngrok.com/docs/api#api-edges-tls-create
+        https://ngrok.com/docs/api-reference/edgestls/create
         """
         path = "/edges/tls"
         body_arg = dict(
@@ -3133,7 +3270,7 @@ class EdgesTLSClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-edges-tls-get
+        https://ngrok.com/docs/api-reference/edgestls/get
         """
         path = "/edges/tls/{id}"
         path = path.format(
@@ -3153,7 +3290,7 @@ class EdgesTLSClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-edges-tls-list
+        https://ngrok.com/docs/api-reference/edgestls/list
         """
         path = "/edges/tls"
         body_arg = dict(
@@ -3185,9 +3322,9 @@ class EdgesTLSClient(object):
         :param ip_restriction:
         :param mutual_tls:
         :param tls_termination:
-        :param traffic_policy: the traffic policy associated with this edge or null
+        :param traffic_policy: the Traffic Policy associated with this edge or null
 
-        https://ngrok.com/docs/api#api-edges-tls-update
+        https://ngrok.com/docs/api-reference/edgestls/update
         """
         path = "/edges/tls/{id}"
         path = path.format(
@@ -3214,7 +3351,7 @@ class EdgesTLSClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-edges-tls-delete
+        https://ngrok.com/docs/api-reference/edgestls/delete
         """
         path = "/edges/tls/{id}"
         path = path.format(
@@ -3238,7 +3375,7 @@ class TLSEdgeBackendModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tls-edge-backend-module-replace
+        https://ngrok.com/docs/api-reference/tlsedgebackendmodule/replace
         """
         path = "/edges/tls/{id}/backend"
         path = path.format(
@@ -3256,7 +3393,7 @@ class TLSEdgeBackendModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-backend-module-get
+        https://ngrok.com/docs/api-reference/tlsedgebackendmodule/get
         """
         path = "/edges/tls/{id}/backend"
         path = path.format(
@@ -3274,7 +3411,7 @@ class TLSEdgeBackendModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-backend-module-delete
+        https://ngrok.com/docs/api-reference/tlsedgebackendmodule/delete
         """
         path = "/edges/tls/{id}/backend"
         path = path.format(
@@ -3298,7 +3435,7 @@ class TLSEdgeIPRestrictionModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-replace
+        https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/replace
         """
         path = "/edges/tls/{id}/ip_restriction"
         path = path.format(
@@ -3316,7 +3453,7 @@ class TLSEdgeIPRestrictionModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-get
+        https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/get
         """
         path = "/edges/tls/{id}/ip_restriction"
         path = path.format(
@@ -3334,7 +3471,7 @@ class TLSEdgeIPRestrictionModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-delete
+        https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/delete
         """
         path = "/edges/tls/{id}/ip_restriction"
         path = path.format(
@@ -3358,7 +3495,7 @@ class TLSEdgeMutualTLSModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-replace
+        https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/replace
         """
         path = "/edges/tls/{id}/mutual_tls"
         path = path.format(
@@ -3376,7 +3513,7 @@ class TLSEdgeMutualTLSModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-get
+        https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/get
         """
         path = "/edges/tls/{id}/mutual_tls"
         path = path.format(
@@ -3394,7 +3531,7 @@ class TLSEdgeMutualTLSModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-delete
+        https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/delete
         """
         path = "/edges/tls/{id}/mutual_tls"
         path = path.format(
@@ -3418,7 +3555,7 @@ class TLSEdgeTLSTerminationModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tls-edge-tls-termination-module-replace
+        https://ngrok.com/docs/api-reference/tlsedgetlsterminationmodule/replace
         """
         path = "/edges/tls/{id}/tls_termination"
         path = path.format(
@@ -3436,7 +3573,7 @@ class TLSEdgeTLSTerminationModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-tls-termination-module-get
+        https://ngrok.com/docs/api-reference/tlsedgetlsterminationmodule/get
         """
         path = "/edges/tls/{id}/tls_termination"
         path = path.format(
@@ -3454,7 +3591,7 @@ class TLSEdgeTLSTerminationModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-tls-termination-module-delete
+        https://ngrok.com/docs/api-reference/tlsedgetlsterminationmodule/delete
         """
         path = "/edges/tls/{id}/tls_termination"
         path = path.format(
@@ -3478,7 +3615,7 @@ class TLSEdgeTrafficPolicyModuleClient(object):
         :param id:
         :param module:
 
-        https://ngrok.com/docs/api#api-tls-edge-traffic-policy-module-replace
+        https://ngrok.com/docs/api-reference/tlsedgetrafficpolicymodule/replace
         """
         path = "/edges/tls/{id}/traffic_policy"
         path = path.format(
@@ -3496,7 +3633,7 @@ class TLSEdgeTrafficPolicyModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-traffic-policy-module-get
+        https://ngrok.com/docs/api-reference/tlsedgetrafficpolicymodule/get
         """
         path = "/edges/tls/{id}/traffic_policy"
         path = path.format(
@@ -3514,7 +3651,7 @@ class TLSEdgeTrafficPolicyModuleClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-edge-traffic-policy-module-delete
+        https://ngrok.com/docs/api-reference/tlsedgetrafficpolicymodule/delete
         """
         path = "/edges/tls/{id}/traffic_policy"
         path = path.format(
@@ -3542,17 +3679,17 @@ class EndpointsClient(object):
         bindings: Sequence[str] = None,
         pooling_enabled: bool = None,
     ) -> Endpoint:
-        """Create an endpoint, currently available only for cloud endpoints
+        """Create an endpoint, currently available only for Cloud Endpoints
 
         :param url: the url of the endpoint
-        :param type: Type of endpoint. Only 'cloud' is currently supported (represents a cloud endpoint). Defaults to 'cloud' if not specified.
-        :param traffic_policy: The traffic policy attached to this endpoint
+        :param type: Type of endpoint. Only 'cloud' is currently supported (represents a Cloud Endpoint). Defaults to 'cloud' if not specified.
+        :param traffic_policy: The Traffic Policy attached to this endpoint
         :param description: user-supplied description of the associated tunnel
         :param metadata: user-supplied metadata of the associated tunnel or edge object
         :param bindings: the bindings associated with this endpoint
         :param pooling_enabled:
 
-        https://ngrok.com/docs/api#api-endpoints-create
+        https://ngrok.com/docs/api-reference/endpoints/create
         """
         path = "/endpoints"
         body_arg = dict(
@@ -3571,26 +3708,20 @@ class EndpointsClient(object):
         self,
         before_id: str = None,
         limit: str = None,
-        id: Sequence[str] = [],
-        url: Sequence[str] = [],
         filter: str = None,
     ) -> EndpointList:
         """List all active endpoints on the account
 
         :param before_id: Expects a resource ID as its input. Returns earlier entries in the result set, sorted by ID.
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
-        :param id: Filter results by endpoint IDs. Deprecated: use ``filter`` instead.
-        :param url: Filter results by endpoint URLs. Deprecated: use ``filter`` instead.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-endpoints-list
+        https://ngrok.com/docs/api-reference/endpoints/list
         """
         path = "/endpoints"
         body_arg = dict(
             before_id=before_id,
             limit=limit,
-            id=id,
-            url=url,
             filter=filter,
         )
         result = self._client.http_client.get(path, body_arg)
@@ -3604,7 +3735,7 @@ class EndpointsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-endpoints-get
+        https://ngrok.com/docs/api-reference/endpoints/get
         """
         path = "/endpoints/{id}"
         path = path.format(
@@ -3624,17 +3755,17 @@ class EndpointsClient(object):
         bindings: Sequence[str] = None,
         pooling_enabled: bool = None,
     ) -> Endpoint:
-        """Update an Endpoint by ID, currently available only for cloud endpoints
+        """Update an Endpoint by ID, currently available only for Cloud Endpoints
 
         :param id: unique endpoint resource identifier
         :param url: the url of the endpoint
-        :param traffic_policy: The traffic policy attached to this endpoint
+        :param traffic_policy: The Traffic Policy attached to this endpoint
         :param description: user-supplied description of the associated tunnel
         :param metadata: user-supplied metadata of the associated tunnel or edge object
         :param bindings: the bindings associated with this endpoint
         :param pooling_enabled:
 
-        https://ngrok.com/docs/api#api-endpoints-update
+        https://ngrok.com/docs/api-reference/endpoints/update
         """
         path = "/endpoints/{id}"
         path = path.format(
@@ -3655,11 +3786,11 @@ class EndpointsClient(object):
         self,
         id: str,
     ):
-        """Delete an Endpoint by ID, currently available only for cloud endpoints
+        """Delete an Endpoint by ID, currently available only for Cloud Endpoints
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-endpoints-delete
+        https://ngrok.com/docs/api-reference/endpoints/delete
         """
         path = "/endpoints/{id}"
         path = path.format(
@@ -3687,7 +3818,7 @@ class EventDestinationsClient(object):
         :param format: The output format you would like to serialize events into when sending to their target. Currently the only accepted value is ``JSON``.
         :param target: An object that encapsulates where and how to send your events. An event destination must contain exactly one of the following objects, leaving the rest null: ``kinesis``, ``firehose``, ``cloudwatch_logs``, or ``s3``.
 
-        https://ngrok.com/docs/api#api-event-destinations-create
+        https://ngrok.com/docs/api-reference/eventdestinations/create
         """
         path = "/event_destinations"
         body_arg = dict(
@@ -3707,7 +3838,7 @@ class EventDestinationsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-event-destinations-delete
+        https://ngrok.com/docs/api-reference/eventdestinations/delete
         """
         path = "/event_destinations/{id}"
         path = path.format(
@@ -3724,7 +3855,7 @@ class EventDestinationsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-event-destinations-get
+        https://ngrok.com/docs/api-reference/eventdestinations/get
         """
         path = "/event_destinations/{id}"
         path = path.format(
@@ -3746,7 +3877,7 @@ class EventDestinationsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-event-destinations-list
+        https://ngrok.com/docs/api-reference/eventdestinations/list
         """
         path = "/event_destinations"
         body_arg = dict(
@@ -3773,7 +3904,7 @@ class EventDestinationsClient(object):
         :param format: The output format you would like to serialize events into when sending to their target. Currently the only accepted value is ``JSON``.
         :param target: An object that encapsulates where and how to send your events. An event destination must contain exactly one of the following objects, leaving the rest null: ``kinesis``, ``firehose``, ``cloudwatch_logs``, or ``s3``.
 
-        https://ngrok.com/docs/api#api-event-destinations-update
+        https://ngrok.com/docs/api-reference/eventdestinations/update
         """
         path = "/event_destinations/{id}"
         path = path.format(
@@ -3807,7 +3938,7 @@ class EventSubscriptionsClient(object):
         :param sources: Sources containing the types for which this event subscription will trigger
         :param destination_ids: A list of Event Destination IDs which should be used for this Event Subscription.
 
-        https://ngrok.com/docs/api#api-event-subscriptions-create
+        https://ngrok.com/docs/api-reference/eventsubscriptions/create
         """
         path = "/event_subscriptions"
         body_arg = dict(
@@ -3827,7 +3958,7 @@ class EventSubscriptionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-event-subscriptions-delete
+        https://ngrok.com/docs/api-reference/eventsubscriptions/delete
         """
         path = "/event_subscriptions/{id}"
         path = path.format(
@@ -3844,7 +3975,7 @@ class EventSubscriptionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-event-subscriptions-get
+        https://ngrok.com/docs/api-reference/eventsubscriptions/get
         """
         path = "/event_subscriptions/{id}"
         path = path.format(
@@ -3866,7 +3997,7 @@ class EventSubscriptionsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-event-subscriptions-list
+        https://ngrok.com/docs/api-reference/eventsubscriptions/list
         """
         path = "/event_subscriptions"
         body_arg = dict(
@@ -3893,7 +4024,7 @@ class EventSubscriptionsClient(object):
         :param sources: Sources containing the types for which this event subscription will trigger
         :param destination_ids: A list of Event Destination IDs which should be used for this Event Subscription.
 
-        https://ngrok.com/docs/api#api-event-subscriptions-update
+        https://ngrok.com/docs/api-reference/eventsubscriptions/update
         """
         path = "/event_subscriptions/{id}"
         path = path.format(
@@ -3923,7 +4054,7 @@ class EventSourcesClient(object):
         :param subscription_id: The unique identifier for the Event Subscription that this Event Source is attached to.
         :param type: Type of event for which an event subscription will trigger
 
-        https://ngrok.com/docs/api#api-event-sources-create
+        https://ngrok.com/docs/api-reference/eventsources/create
         """
         path = "/event_subscriptions/{subscription_id}/sources"
         path = path.format(
@@ -3945,7 +4076,7 @@ class EventSourcesClient(object):
         :param subscription_id: The unique identifier for the Event Subscription that this Event Source is attached to.
         :param type: Type of event for which an event subscription will trigger
 
-        https://ngrok.com/docs/api#api-event-sources-delete
+        https://ngrok.com/docs/api-reference/eventsources/delete
         """
         path = "/event_subscriptions/{subscription_id}/sources/{type}"
         path = path.format(
@@ -3965,7 +4096,7 @@ class EventSourcesClient(object):
         :param subscription_id: The unique identifier for the Event Subscription that this Event Source is attached to.
         :param type: Type of event for which an event subscription will trigger
 
-        https://ngrok.com/docs/api#api-event-sources-get
+        https://ngrok.com/docs/api-reference/eventsources/get
         """
         path = "/event_subscriptions/{subscription_id}/sources/{type}"
         path = path.format(
@@ -3984,7 +4115,7 @@ class EventSourcesClient(object):
 
         :param subscription_id: The unique identifier for the Event Subscription that this Event Source is attached to.
 
-        https://ngrok.com/docs/api#api-event-sources-list
+        https://ngrok.com/docs/api-reference/eventsources/list
         """
         path = "/event_subscriptions/{subscription_id}/sources"
         path = path.format(
@@ -4004,7 +4135,7 @@ class EventSourcesClient(object):
         :param subscription_id: The unique identifier for the Event Subscription that this Event Source is attached to.
         :param type: Type of event for which an event subscription will trigger
 
-        https://ngrok.com/docs/api#api-event-sources-update
+        https://ngrok.com/docs/api-reference/eventsources/update
         """
         path = "/event_subscriptions/{subscription_id}/sources/{type}"
         path = path.format(
@@ -4035,7 +4166,7 @@ class IPPoliciesClient(object):
         :param description: human-readable description of the source IPs of this IP policy. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this IP policy. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ip-policies-create
+        https://ngrok.com/docs/api-reference/ippolicies/create
         """
         path = "/ip_policies"
         body_arg = dict(
@@ -4053,7 +4184,7 @@ class IPPoliciesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ip-policies-delete
+        https://ngrok.com/docs/api-reference/ippolicies/delete
         """
         path = "/ip_policies/{id}"
         path = path.format(
@@ -4070,7 +4201,7 @@ class IPPoliciesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ip-policies-get
+        https://ngrok.com/docs/api-reference/ippolicies/get
         """
         path = "/ip_policies/{id}"
         path = path.format(
@@ -4092,7 +4223,7 @@ class IPPoliciesClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-ip-policies-list
+        https://ngrok.com/docs/api-reference/ippolicies/list
         """
         path = "/ip_policies"
         body_arg = dict(
@@ -4115,7 +4246,7 @@ class IPPoliciesClient(object):
         :param description: human-readable description of the source IPs of this IP policy. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this IP policy. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ip-policies-update
+        https://ngrok.com/docs/api-reference/ippolicies/update
         """
         path = "/ip_policies/{id}"
         path = path.format(
@@ -4152,7 +4283,7 @@ class IPPolicyRulesClient(object):
         :param ip_policy_id: ID of the IP policy this IP policy rule will be attached to
         :param action: the action to apply to the policy rule, either ``allow`` or ``deny``
 
-        https://ngrok.com/docs/api#api-ip-policy-rules-create
+        https://ngrok.com/docs/api-reference/ippolicyrules/create
         """
         path = "/ip_policy_rules"
         body_arg = dict(
@@ -4173,7 +4304,7 @@ class IPPolicyRulesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ip-policy-rules-delete
+        https://ngrok.com/docs/api-reference/ippolicyrules/delete
         """
         path = "/ip_policy_rules/{id}"
         path = path.format(
@@ -4190,7 +4321,7 @@ class IPPolicyRulesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ip-policy-rules-get
+        https://ngrok.com/docs/api-reference/ippolicyrules/get
         """
         path = "/ip_policy_rules/{id}"
         path = path.format(
@@ -4212,7 +4343,7 @@ class IPPolicyRulesClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-ip-policy-rules-list
+        https://ngrok.com/docs/api-reference/ippolicyrules/list
         """
         path = "/ip_policy_rules"
         body_arg = dict(
@@ -4237,7 +4368,7 @@ class IPPolicyRulesClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this IP policy rule. optional, max 4096 bytes.
         :param cidr: an IP or IP range specified in CIDR notation. IPv4 and IPv6 are both supported.
 
-        https://ngrok.com/docs/api#api-ip-policy-rules-update
+        https://ngrok.com/docs/api-reference/ippolicyrules/update
         """
         path = "/ip_policy_rules/{id}"
         path = path.format(
@@ -4279,7 +4410,7 @@ class IPRestrictionsClient(object):
         :param type: the type of IP restriction. this defines what traffic will be restricted with the attached policies. four values are currently supported: ``dashboard``, ``api``, ``agent``, and ``endpoints``
         :param ip_policy_ids: the set of IP policy identifiers that are used to enforce the restriction
 
-        https://ngrok.com/docs/api#api-ip-restrictions-create
+        https://ngrok.com/docs/api-reference/iprestrictions/create
         """
         path = "/ip_restrictions"
         body_arg = dict(
@@ -4300,7 +4431,7 @@ class IPRestrictionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ip-restrictions-delete
+        https://ngrok.com/docs/api-reference/iprestrictions/delete
         """
         path = "/ip_restrictions/{id}"
         path = path.format(
@@ -4317,7 +4448,7 @@ class IPRestrictionsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ip-restrictions-get
+        https://ngrok.com/docs/api-reference/iprestrictions/get
         """
         path = "/ip_restrictions/{id}"
         path = path.format(
@@ -4339,7 +4470,7 @@ class IPRestrictionsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-ip-restrictions-list
+        https://ngrok.com/docs/api-reference/iprestrictions/list
         """
         path = "/ip_restrictions"
         body_arg = dict(
@@ -4366,7 +4497,7 @@ class IPRestrictionsClient(object):
         :param enforced: true if the IP restriction will be enforced. if false, only warnings will be issued
         :param ip_policy_ids: the set of IP policy identifiers that are used to enforce the restriction
 
-        https://ngrok.com/docs/api#api-ip-restrictions-update
+        https://ngrok.com/docs/api-reference/iprestrictions/update
         """
         path = "/ip_restrictions/{id}"
         path = path.format(
@@ -4400,9 +4531,9 @@ class ReservedAddrsClient(object):
 
         :param description: human-readable description of what this reserved address will be used for
         :param metadata: arbitrary user-defined machine-readable data of this reserved address. Optional, max 4096 bytes.
-        :param region: reserve the address in this geographic ngrok datacenter. Optional, default is us. (au, eu, ap, us, jp, in, sa)
+        :param region: reserve the address in this geographic ngrok datacenter. Optional, default is ``us``. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)
 
-        https://ngrok.com/docs/api#api-reserved-addrs-create
+        https://ngrok.com/docs/api-reference/reservedaddrs/create
         """
         path = "/reserved_addrs"
         body_arg = dict(
@@ -4421,7 +4552,7 @@ class ReservedAddrsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-reserved-addrs-delete
+        https://ngrok.com/docs/api-reference/reservedaddrs/delete
         """
         path = "/reserved_addrs/{id}"
         path = path.format(
@@ -4438,7 +4569,7 @@ class ReservedAddrsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-reserved-addrs-get
+        https://ngrok.com/docs/api-reference/reservedaddrs/get
         """
         path = "/reserved_addrs/{id}"
         path = path.format(
@@ -4460,7 +4591,7 @@ class ReservedAddrsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-reserved-addrs-list
+        https://ngrok.com/docs/api-reference/reservedaddrs/list
         """
         path = "/reserved_addrs"
         body_arg = dict(
@@ -4483,7 +4614,7 @@ class ReservedAddrsClient(object):
         :param description: human-readable description of what this reserved address will be used for
         :param metadata: arbitrary user-defined machine-readable data of this reserved address. Optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-reserved-addrs-update
+        https://ngrok.com/docs/api-reference/reservedaddrs/update
         """
         path = "/reserved_addrs/{id}"
         path = path.format(
@@ -4499,7 +4630,7 @@ class ReservedAddrsClient(object):
 
 class ReservedDomainsClient(object):
     """Reserved Domains are hostnames that you can listen for traffic on. Domains
-    can be used to listen for http, https or tls traffic. You may use a domain
+    can be used to listen for http, https, or tls traffic. You may use a domain
     that you own by creating a CNAME record specified in the returned resource.
     This CNAME record points traffic for that domain to ngrok's edge servers."""
 
@@ -4519,14 +4650,14 @@ class ReservedDomainsClient(object):
         """Create a new reserved domain.
 
         :param domain: hostname of the reserved domain
-        :param region: deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)
+        :param region: deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)
         :param description: human-readable description of what this reserved domain will be used for
         :param metadata: arbitrary user-defined machine-readable data of this reserved domain. Optional, max 4096 bytes.
         :param certificate_id: ID of a user-uploaded TLS certificate to use for connections to targeting this domain. Optional, mutually exclusive with ``certificate_management_policy``.
         :param certificate_management_policy: configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional, mutually exclusive with ``certificate_id``.
-        :param resolves_to: DNS resolver targets configured for the reserved domain, or empty for "global" resolution.
+        :param resolves_to: Region and IP resolution targets configured for the Domain.
 
-        https://ngrok.com/docs/api#api-reserved-domains-create
+        https://ngrok.com/docs/api-reference/reserveddomains/create
         """
         path = "/reserved_domains"
         body_arg = dict(
@@ -4549,7 +4680,7 @@ class ReservedDomainsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-reserved-domains-delete
+        https://ngrok.com/docs/api-reference/reserveddomains/delete
         """
         path = "/reserved_domains/{id}"
         path = path.format(
@@ -4566,7 +4697,7 @@ class ReservedDomainsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-reserved-domains-get
+        https://ngrok.com/docs/api-reference/reserveddomains/get
         """
         path = "/reserved_domains/{id}"
         path = path.format(
@@ -4588,7 +4719,7 @@ class ReservedDomainsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-reserved-domains-list
+        https://ngrok.com/docs/api-reference/reserveddomains/list
         """
         path = "/reserved_domains"
         body_arg = dict(
@@ -4615,9 +4746,9 @@ class ReservedDomainsClient(object):
         :param metadata: arbitrary user-defined machine-readable data of this reserved domain. Optional, max 4096 bytes.
         :param certificate_id: ID of a user-uploaded TLS certificate to use for connections to targeting this domain. Optional, mutually exclusive with ``certificate_management_policy``.
         :param certificate_management_policy: configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional, mutually exclusive with ``certificate_id``.
-        :param resolves_to: DNS resolver targets configured for the reserved domain, or empty for "global" resolution.
+        :param resolves_to: Region and IP resolution targets configured for the Domain.
 
-        https://ngrok.com/docs/api#api-reserved-domains-update
+        https://ngrok.com/docs/api-reference/reserveddomains/update
         """
         path = "/reserved_domains/{id}"
         path = path.format(
@@ -4641,7 +4772,7 @@ class ReservedDomainsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy
+        https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy
         """
         path = "/reserved_domains/{id}/certificate_management_policy"
         path = path.format(
@@ -4658,7 +4789,7 @@ class ReservedDomainsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-reserved-domains-delete-certificate
+        https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate
         """
         path = "/reserved_domains/{id}/certificate"
         path = path.format(
@@ -4692,7 +4823,7 @@ class SecretsClient(object):
         :param vault_id: unique identifier of the referenced vault
         :param vault_name: name of the referenced vault
 
-        https://ngrok.com/docs/api#api-secrets-create
+        https://ngrok.com/docs/api-reference/secrets/create
         """
         path = "/vault_secrets"
         body_arg = dict(
@@ -4722,7 +4853,7 @@ class SecretsClient(object):
         :param metadata: Arbitrary user-defined metadata for this Secret
         :param description: description of Secret
 
-        https://ngrok.com/docs/api#api-secrets-update
+        https://ngrok.com/docs/api-reference/secrets/update
         """
         path = "/vault_secrets/{id}"
         path = path.format(
@@ -4745,7 +4876,7 @@ class SecretsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-secrets-delete
+        https://ngrok.com/docs/api-reference/secrets/delete
         """
         path = "/vault_secrets/{id}"
         path = path.format(
@@ -4762,7 +4893,7 @@ class SecretsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-secrets-get
+        https://ngrok.com/docs/api-reference/secrets/get
         """
         path = "/vault_secrets/{id}"
         path = path.format(
@@ -4784,7 +4915,7 @@ class SecretsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-secrets-list
+        https://ngrok.com/docs/api-reference/secrets/list
         """
         path = "/vault_secrets"
         body_arg = dict(
@@ -4804,18 +4935,21 @@ class ServiceUsersClient(object):
         self,
         name: str = "",
         active: bool = None,
+        roles: Sequence[str] = None,
     ) -> ServiceUser:
         """Create a new service user
 
         :param name: human-readable name used to identify the service
         :param active: whether or not the service is active
+        :param roles: roles the service user holds. Defaults to developer. Any other choice needs a plan with role-based access control.
 
-        https://ngrok.com/docs/api#api-service-users-create
+        https://ngrok.com/docs/api-reference/serviceusers/create
         """
         path = "/service_users"
         body_arg = dict(
             name=name,
             active=active,
+            roles=roles,
         )
         result = self._client.http_client.post(path, body_arg)
         return ServiceUser(self._client, result)
@@ -4828,7 +4962,7 @@ class ServiceUsersClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-service-users-delete
+        https://ngrok.com/docs/api-reference/serviceusers/delete
         """
         path = "/service_users/{id}"
         path = path.format(
@@ -4845,7 +4979,7 @@ class ServiceUsersClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-service-users-get
+        https://ngrok.com/docs/api-reference/serviceusers/get
         """
         path = "/service_users/{id}"
         path = path.format(
@@ -4867,7 +5001,7 @@ class ServiceUsersClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-service-users-list
+        https://ngrok.com/docs/api-reference/serviceusers/list
         """
         path = "/service_users"
         body_arg = dict(
@@ -4883,14 +5017,16 @@ class ServiceUsersClient(object):
         id: str,
         name: str = None,
         active: bool = None,
+        roles: Sequence[str] = None,
     ) -> ServiceUser:
         """Update attributes of a service user by ID.
 
         :param id:
         :param name: human-readable name used to identify the service
         :param active: whether or not the service is active
+        :param roles: roles that replace the service user's current roles. Any choice other than developer needs a plan with role-based access control.
 
-        https://ngrok.com/docs/api#api-service-users-update
+        https://ngrok.com/docs/api-reference/serviceusers/update
         """
         path = "/service_users/{id}"
         path = path.format(
@@ -4899,6 +5035,7 @@ class ServiceUsersClient(object):
         body_arg = dict(
             name=name,
             active=active,
+            roles=roles,
         )
         result = self._client.http_client.patch(path, body_arg)
         return ServiceUser(self._client, result)
@@ -4927,7 +5064,7 @@ class SSHCertificateAuthoritiesClient(object):
         :param elliptic_curve: the type of elliptic curve to use when creating an ECDSA key
         :param key_size: the key size to use when creating an RSA key. one of ``2048`` or ``4096``
 
-        https://ngrok.com/docs/api#api-ssh-certificate-authorities-create
+        https://ngrok.com/docs/api-reference/sshcertificateauthorities/create
         """
         path = "/ssh_certificate_authorities"
         body_arg = dict(
@@ -4948,7 +5085,7 @@ class SSHCertificateAuthoritiesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-certificate-authorities-delete
+        https://ngrok.com/docs/api-reference/sshcertificateauthorities/delete
         """
         path = "/ssh_certificate_authorities/{id}"
         path = path.format(
@@ -4965,7 +5102,7 @@ class SSHCertificateAuthoritiesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-certificate-authorities-get
+        https://ngrok.com/docs/api-reference/sshcertificateauthorities/get
         """
         path = "/ssh_certificate_authorities/{id}"
         path = path.format(
@@ -4987,7 +5124,7 @@ class SSHCertificateAuthoritiesClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-ssh-certificate-authorities-list
+        https://ngrok.com/docs/api-reference/sshcertificateauthorities/list
         """
         path = "/ssh_certificate_authorities"
         body_arg = dict(
@@ -5010,7 +5147,7 @@ class SSHCertificateAuthoritiesClient(object):
         :param description: human-readable description of this SSH Certificate Authority. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this SSH Certificate Authority. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ssh-certificate-authorities-update
+        https://ngrok.com/docs/api-reference/sshcertificateauthorities/update
         """
         path = "/ssh_certificate_authorities/{id}"
         path = path.format(
@@ -5043,11 +5180,11 @@ class SSHCredentialsClient(object):
 
         :param description: human-readable description of who or what will use the ssh credential to authenticate. Optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this ssh credential. Optional, max 4096 bytes.
-        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
         :param public_key: the PEM-encoded public key of the SSH keypair that will be used to authenticate
         :param owner_id: If supplied at credential creation, ownership will be assigned to the specified User or Bot. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Bot.
 
-        https://ngrok.com/docs/api#api-ssh-credentials-create
+        https://ngrok.com/docs/api-reference/sshcredentials/create
         """
         path = "/ssh_credentials"
         body_arg = dict(
@@ -5068,7 +5205,7 @@ class SSHCredentialsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-credentials-delete
+        https://ngrok.com/docs/api-reference/sshcredentials/delete
         """
         path = "/ssh_credentials/{id}"
         path = path.format(
@@ -5085,7 +5222,7 @@ class SSHCredentialsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-credentials-get
+        https://ngrok.com/docs/api-reference/sshcredentials/get
         """
         path = "/ssh_credentials/{id}"
         path = path.format(
@@ -5107,7 +5244,7 @@ class SSHCredentialsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-ssh-credentials-list
+        https://ngrok.com/docs/api-reference/sshcredentials/list
         """
         path = "/ssh_credentials"
         body_arg = dict(
@@ -5130,9 +5267,9 @@ class SSHCredentialsClient(object):
         :param id:
         :param description: human-readable description of who or what will use the ssh credential to authenticate. Optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this ssh credential. Optional, max 4096 bytes.
-        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+        :param acl: optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
 
-        https://ngrok.com/docs/api#api-ssh-credentials-update
+        https://ngrok.com/docs/api-reference/sshcredentials/update
         """
         path = "/ssh_credentials/{id}"
         path = path.format(
@@ -5175,7 +5312,7 @@ class SSHHostCertificatesClient(object):
         :param description: human-readable description of this SSH Host Certificate. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this SSH Host Certificate. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ssh-host-certificates-create
+        https://ngrok.com/docs/api-reference/sshhostcertificates/create
         """
         path = "/ssh_host_certificates"
         body_arg = dict(
@@ -5198,7 +5335,7 @@ class SSHHostCertificatesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-host-certificates-delete
+        https://ngrok.com/docs/api-reference/sshhostcertificates/delete
         """
         path = "/ssh_host_certificates/{id}"
         path = path.format(
@@ -5215,7 +5352,7 @@ class SSHHostCertificatesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-host-certificates-get
+        https://ngrok.com/docs/api-reference/sshhostcertificates/get
         """
         path = "/ssh_host_certificates/{id}"
         path = path.format(
@@ -5235,7 +5372,7 @@ class SSHHostCertificatesClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-ssh-host-certificates-list
+        https://ngrok.com/docs/api-reference/sshhostcertificates/list
         """
         path = "/ssh_host_certificates"
         body_arg = dict(
@@ -5257,7 +5394,7 @@ class SSHHostCertificatesClient(object):
         :param description: human-readable description of this SSH Host Certificate. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this SSH Host Certificate. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ssh-host-certificates-update
+        https://ngrok.com/docs/api-reference/sshhostcertificates/update
         """
         path = "/ssh_host_certificates/{id}"
         path = path.format(
@@ -5303,7 +5440,7 @@ class SSHUserCertificatesClient(object):
         :param description: human-readable description of this SSH User Certificate. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this SSH User Certificate. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ssh-user-certificates-create
+        https://ngrok.com/docs/api-reference/sshusercertificates/create
         """
         path = "/ssh_user_certificates"
         body_arg = dict(
@@ -5328,7 +5465,7 @@ class SSHUserCertificatesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-user-certificates-delete
+        https://ngrok.com/docs/api-reference/sshusercertificates/delete
         """
         path = "/ssh_user_certificates/{id}"
         path = path.format(
@@ -5345,7 +5482,7 @@ class SSHUserCertificatesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-ssh-user-certificates-get
+        https://ngrok.com/docs/api-reference/sshusercertificates/get
         """
         path = "/ssh_user_certificates/{id}"
         path = path.format(
@@ -5365,7 +5502,7 @@ class SSHUserCertificatesClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-ssh-user-certificates-list
+        https://ngrok.com/docs/api-reference/sshusercertificates/list
         """
         path = "/ssh_user_certificates"
         body_arg = dict(
@@ -5387,7 +5524,7 @@ class SSHUserCertificatesClient(object):
         :param description: human-readable description of this SSH User Certificate. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this SSH User Certificate. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-ssh-user-certificates-update
+        https://ngrok.com/docs/api-reference/sshusercertificates/update
         """
         path = "/ssh_user_certificates/{id}"
         path = path.format(
@@ -5425,7 +5562,7 @@ class TLSCertificatesClient(object):
         :param certificate_pem: chain of PEM-encoded certificates, leaf first. See `Certificate Bundles <https://ngrok.com/docs/cloud-edge/endpoints#certificate-chains>`_.
         :param private_key_pem: private key for the TLS certificate, PEM-encoded. See `Private Keys <https://ngrok.com/docs/cloud-edge/endpoints#private-keys>`_.
 
-        https://ngrok.com/docs/api#api-tls-certificates-create
+        https://ngrok.com/docs/api-reference/tlscertificates/create
         """
         path = "/tls_certificates"
         body_arg = dict(
@@ -5445,7 +5582,7 @@ class TLSCertificatesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-certificates-delete
+        https://ngrok.com/docs/api-reference/tlscertificates/delete
         """
         path = "/tls_certificates/{id}"
         path = path.format(
@@ -5462,7 +5599,7 @@ class TLSCertificatesClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tls-certificates-get
+        https://ngrok.com/docs/api-reference/tlscertificates/get
         """
         path = "/tls_certificates/{id}"
         path = path.format(
@@ -5484,7 +5621,7 @@ class TLSCertificatesClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-tls-certificates-list
+        https://ngrok.com/docs/api-reference/tlscertificates/list
         """
         path = "/tls_certificates"
         body_arg = dict(
@@ -5507,7 +5644,7 @@ class TLSCertificatesClient(object):
         :param description: human-readable description of this TLS certificate. optional, max 255 bytes.
         :param metadata: arbitrary user-defined machine-readable data of this TLS certificate. optional, max 4096 bytes.
 
-        https://ngrok.com/docs/api#api-tls-certificates-update
+        https://ngrok.com/docs/api-reference/tlscertificates/update
         """
         path = "/tls_certificates/{id}"
         path = path.format(
@@ -5538,7 +5675,7 @@ class TunnelsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-tunnels-list
+        https://ngrok.com/docs/api-reference/tunnels/list
         """
         path = "/tunnels"
         body_arg = dict(
@@ -5556,7 +5693,7 @@ class TunnelsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-tunnels-get
+        https://ngrok.com/docs/api-reference/tunnels/get
         """
         path = "/tunnels/{id}"
         path = path.format(
@@ -5585,7 +5722,7 @@ class VaultsClient(object):
         :param metadata: Arbitrary user-defined metadata for this Vault
         :param description: description of Vault
 
-        https://ngrok.com/docs/api#api-vaults-create
+        https://ngrok.com/docs/api-reference/vaults/create
         """
         path = "/vaults"
         body_arg = dict(
@@ -5610,7 +5747,7 @@ class VaultsClient(object):
         :param metadata: Arbitrary user-defined metadata for this Vault
         :param description: description of Vault
 
-        https://ngrok.com/docs/api#api-vaults-update
+        https://ngrok.com/docs/api-reference/vaults/update
         """
         path = "/vaults/{id}"
         path = path.format(
@@ -5632,7 +5769,7 @@ class VaultsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-vaults-delete
+        https://ngrok.com/docs/api-reference/vaults/delete
         """
         path = "/vaults/{id}"
         path = path.format(
@@ -5649,7 +5786,7 @@ class VaultsClient(object):
 
         :param id: a resource identifier
 
-        https://ngrok.com/docs/api#api-vaults-get
+        https://ngrok.com/docs/api-reference/vaults/get
         """
         path = "/vaults/{id}"
         path = path.format(
@@ -5671,7 +5808,7 @@ class VaultsClient(object):
         :param before_id:
         :param limit:
 
-        https://ngrok.com/docs/api#api-vaults-get-secrets-by-vault
+        https://ngrok.com/docs/api-reference/vaults/get-secrets-by-vault
         """
         path = "/vaults/{id}/secrets"
         path = path.format(
@@ -5696,7 +5833,7 @@ class VaultsClient(object):
         :param limit: Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
         :param filter: A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
 
-        https://ngrok.com/docs/api#api-vaults-list
+        https://ngrok.com/docs/api-reference/vaults/list
         """
         path = "/vaults"
         body_arg = dict(

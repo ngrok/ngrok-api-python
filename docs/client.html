@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="abuse_reports.html">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -258,12 +259,13 @@
           <section id="client">
 <h1>Client<a class="headerlink" href="#client" title="Permalink to this heading">#</a></h1>
 <p><a class="reference internal" href="#ngrok.Client" title="ngrok.Client"><code class="xref py py-class docutils literal notranslate"><span class="pre">Client</span></code></a> is the root object of the <cite>ngrok-api</cite> library. Construct
-a Client with an API Key. Then you can access API Services as properties of the
+a Client with an <a class="reference external" href="https://ngrok.com/docs/iam/access-tokens">access token</a>. Then you can access API Services as properties of the
 Client object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ngrok</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ngrok</span>
 
 <span class="c1"># construct the api client</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">&quot;&lt;API KEY&gt;&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NGROK_API_KEY"</span><span class="p">])</span>
 
 <span class="c1"># list all ip policies</span>
 <span class="k">for</span> <span class="n">policy</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">ip_policies</span><span class="o">.</span><span class="n">list</span><span class="p">():</span>
@@ -305,7 +307,7 @@ ngrok that violate ngrok’s terms of service.</p>
 <dd><p>API Keys are used to authenticate to the <a class="reference external" href="https://ngrok.com/docs/api#authentication">ngrok
 API</a>. You may use the API itself
 to provision and manage API Keys but you’ll need to provision your first API
-key from the <a class="reference external" href="https://dashboard.ngrok.com/api/keys">API Keys page</a> on your
+key from the <a class="reference external" href="https://dashboard.ngrok.com/api-keys">API Keys page</a> on your
 ngrok.com dashboard.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
@@ -474,6 +476,21 @@ public-facing endpoints.</p>
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="ngrok.Client.personal_access_tokens">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">personal_access_tokens</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient" title="ngrok.services.PersonalAccessTokensClient"><span class="pre">PersonalAccessTokensClient</span></a></em><a class="headerlink" href="#ngrok.Client.personal_access_tokens" title="Permalink to this definition">#</a></dt>
+<dd><p>Access tokens are scoped bearer credentials for the ngrok agent, the ngrok
+API, and the ngrok MCP server. A token acts as its owner, a user or a
+service user, and can use only its scopes, and only while the owner’s
+current role still grants them. The token value is returned only when it
+is created; store it securely.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient" title="ngrok.services.PersonalAccessTokensClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonalAccessTokensClient</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="ngrok.Client.reserved_addrs">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reserved_addrs</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="reserved_addrs.html#ngrok.services.ReservedAddrsClient" title="ngrok.services.ReservedAddrsClient"><span class="pre">ReservedAddrsClient</span></a></em><a class="headerlink" href="#ngrok.Client.reserved_addrs" title="Permalink to this definition">#</a></dt>
 <dd><p>Reserved Addresses are TCP addresses that can be used to listen for traffic.
@@ -490,7 +507,7 @@ chosen.</p>
 <dt class="sig sig-object py" id="ngrok.Client.reserved_domains">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reserved_domains</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="reserved_domains.html#ngrok.services.ReservedDomainsClient" title="ngrok.services.ReservedDomainsClient"><span class="pre">ReservedDomainsClient</span></a></em><a class="headerlink" href="#ngrok.Client.reserved_domains" title="Permalink to this definition">#</a></dt>
 <dd><p>Reserved Domains are hostnames that you can listen for traffic on. Domains
-can be used to listen for http, https or tls traffic. You may use a domain
+can be used to listen for http, https, or tls traffic. You may use a domain
 that you own by creating a CNAME record specified in the returned resource.
 This CNAME record points traffic for that domain to ngrok’s edge servers.</p>
 <dl class="field-list simple">
@@ -701,6 +718,7 @@ agent tunnel session or an SSH reverse tunnel session.</p>
 <li><a class="reference internal" href="#ngrok.Client.ip_policies"><code class="docutils literal notranslate"><span class="pre">Client.ip_policies</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.Client.ip_policy_rules"><code class="docutils literal notranslate"><span class="pre">Client.ip_policy_rules</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.Client.ip_restrictions"><code class="docutils literal notranslate"><span class="pre">Client.ip_restrictions</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.Client.personal_access_tokens"><code class="docutils literal notranslate"><span class="pre">Client.personal_access_tokens</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.Client.reserved_addrs"><code class="docutils literal notranslate"><span class="pre">Client.reserved_addrs</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.Client.reserved_domains"><code class="docutils literal notranslate"><span class="pre">Client.reserved_domains</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.Client.secrets"><code class="docutils literal notranslate"><span class="pre">Client.secrets</span></code></a></li>

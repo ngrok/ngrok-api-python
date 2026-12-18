@@ -13,7 +13,7 @@ def read_file(filename):
 
 setup(
     name="ngrok-api",
-    version="0.19.0",
+    version="0.20.0",
     description="ngrok HTTP API client library",
     long_description=read_file("README.md"),
     long_description_content_type="text/markdown",
@@ -31,6 +31,7 @@ setup(
     python_requires=">=3.7",
     install_requires=[
         "requests>=2.25.1,<3.0",
+        "certifi>=2026.10.19",
     ],
     extras_require={
         "tox": ["tox==4.32.0"],
