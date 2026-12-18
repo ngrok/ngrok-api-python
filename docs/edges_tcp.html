@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="abuse_reports.html">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -274,11 +275,11 @@
 <li><p><strong>hostports</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]) – hostports served by this edge</p></li>
 <li><p><strong>backend</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointBackendMutate" title="ngrok.datatypes.EndpointBackendMutate"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointBackendMutate</span></code></a>) – edge modules</p></li>
 <li><p><strong>ip_restriction</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointIPPolicyMutate" title="ngrok.datatypes.EndpointIPPolicyMutate"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointIPPolicyMutate</span></code></a>) – </p></li>
-<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the traffic policy associated with this edge or null</p></li>
+<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the Traffic Policy associated with this edge or null</p></li>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-tcp-create">https://ngrok.com/docs/api#api-edges-tcp-create</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgestcp/create">https://ngrok.com/docs/api-reference/edgestcp/create</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TCPEdge" title="ngrok.datatypes.TCPEdge"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPEdge</span></code></a></p>
@@ -295,7 +296,7 @@
 <dd class="field-odd"><p><strong>id</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – a resource identifier</p>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-tcp-delete">https://ngrok.com/docs/api#api-edges-tcp-delete</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgestcp/delete">https://ngrok.com/docs/api-reference/edgestcp/delete</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -307,7 +308,7 @@
 <dd class="field-odd"><p><strong>id</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – a resource identifier</p>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-tcp-get">https://ngrok.com/docs/api#api-edges-tcp-get</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgestcp/get">https://ngrok.com/docs/api-reference/edgestcp/get</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TCPEdge" title="ngrok.datatypes.TCPEdge"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPEdge</span></code></a></p>
@@ -327,7 +328,7 @@
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-tcp-list">https://ngrok.com/docs/api#api-edges-tcp-list</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgestcp/list">https://ngrok.com/docs/api-reference/edgestcp/list</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TCPEdgeList" title="ngrok.datatypes.TCPEdgeList"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPEdgeList</span></code></a></p>
@@ -348,11 +349,11 @@
 <li><p><strong>hostports</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]) – hostports served by this edge</p></li>
 <li><p><strong>backend</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointBackendMutate" title="ngrok.datatypes.EndpointBackendMutate"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointBackendMutate</span></code></a>) – edge modules</p></li>
 <li><p><strong>ip_restriction</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointIPPolicyMutate" title="ngrok.datatypes.EndpointIPPolicyMutate"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointIPPolicyMutate</span></code></a>) – </p></li>
-<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the traffic policy associated with this edge or null</p></li>
+<li><p><strong>traffic_policy</strong> (<a class="reference internal" href="datatypes.html#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a>) – the Traffic Policy associated with this edge or null</p></li>
 </ul>
 </dd>
 </dl>
-<p><a class="reference external" href="https://ngrok.com/docs/api#api-edges-tcp-update">https://ngrok.com/docs/api#api-edges-tcp-update</a></p>
+<p><a class="reference external" href="https://ngrok.com/docs/api-reference/edgestcp/update">https://ngrok.com/docs/api-reference/edgestcp/update</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="datatypes.html#ngrok.datatypes.TCPEdge" title="ngrok.datatypes.TCPEdge"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPEdge</span></code></a></p>

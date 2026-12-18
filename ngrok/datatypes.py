@@ -112,6 +112,122 @@ class AbuseReportHostname(object):
         return self._props["status"]
 
 
+class PersonalAccessToken(object):
+    def __init__(self, client, props):
+        self._client = client
+        self._props = props
+
+    def __eq__(self, other):
+        return self._props == other._props
+
+    def __str__(self):
+        if "id" in self._props:
+            return "<PersonalAccessToken {} {}>".format(self.id, repr(self._props))
+        else:
+            return "<PersonalAccessToken {}>".format(repr(self._props))
+
+    def delete(
+        self,
+    ):
+        self._client.personal_access_tokens.delete(
+            id=self.id,
+        )
+
+    def update(
+        self,
+        description: str = None,
+        scopes: Sequence[str] = None,
+    ):
+        self._client.personal_access_tokens.update(
+            id=self.id,
+            description=description,
+            scopes=scopes,
+        )
+
+    @property
+    def id(self) -> str:
+        """unique identifier of the access token"""
+        return self._props["id"]
+
+    @property
+    def uri(self) -> str:
+        """URI of this access token API resource"""
+        return self._props["uri"]
+
+    @property
+    def description(self) -> str:
+        """human-readable description of this token"""
+        return self._props["description"]
+
+    @property
+    def token(self) -> str:
+        """opaque bearer token secret. **Only present in the Create response.**"""
+        return self._props["token"]
+
+    @property
+    def created_at(self) -> datetime:
+        """timestamp when the token was created, RFC 3339 format"""
+        return self._props["created_at"]
+
+    @property
+    def expires_at(self) -> datetime:
+        """optional expiration time, RFC 3339 format. Omitted if the token does not expire."""
+        return self._props["expires_at"]
+
+    @property
+    def revoked_at(self) -> datetime:
+        """optional timestamp when the token was revoked, RFC 3339 format. Omitted if not revoked."""
+        return self._props["revoked_at"]
+
+    @property
+    def scopes(self) -> Sequence[str]:
+        """scopes this token was granted. Effective access is also limited by the owner's current role."""
+        return self._props["scopes"]
+
+    @property
+    def acl(self) -> Sequence[str]:
+        """rules that limit what this token can reach. Empty if the token has no acl."""
+        return self._props["acl"]
+
+
+class PersonalAccessTokenList(object):
+    def __init__(self, client, props):
+        self._client = client
+        self._props = props
+        self._props["tokens"] = (
+            [PersonalAccessToken(client, x) for x in props["tokens"]]
+            if props.get("tokens") is not None
+            else []
+        )
+
+    def __eq__(self, other):
+        return self._props == other._props
+
+    def __str__(self):
+        if "id" in self._props:
+            return "<PersonalAccessTokenList {} {}>".format(self.id, repr(self._props))
+        else:
+            return "<PersonalAccessTokenList {}>".format(repr(self._props))
+
+    def __iter__(self):
+        return PagedIterator(self._client, self, "tokens")
+
+    @property
+    def tokens(self) -> Sequence[PersonalAccessToken]:
+        """list of access tokens visible to the authenticated account"""
+        return self._props["tokens"]
+
+    @property
+    def uri(self) -> str:
+        """URI of the access token API resource list"""
+        return self._props["uri"]
+
+    @property
+    def next_page_uri(self) -> str:
+        """URI for the next page of results, or null if there are no more pages."""
+        return self._props["next_page_uri"]
+
+
 class AgentIngress(object):
     def __init__(self, client, props):
         self._client = client
@@ -638,27 +754,27 @@ class UserAgent(object):
 
     @property
     def browser_name(self) -> str:
-        """browser name (e.g. Chrome)"""
+        """browser name (for example, Chrome)"""
         return self._props["browser_name"]
 
     @property
     def browser_version(self) -> str:
-        """browser version (e.g. 102)"""
+        """browser version (for example, 102)"""
         return self._props["browser_version"]
 
     @property
     def device_type(self) -> str:
-        """type of device (e.g. Desktop)"""
+        """type of device (for example, Desktop)"""
         return self._props["device_type"]
 
     @property
     def os_name(self) -> str:
-        """operating system name (e.g. MacOS)"""
+        """operating system name (for example, MacOS)"""
         return self._props["os_name"]
 
     @property
     def os_version(self) -> str:
-        """operating system version (e.g. 10.15.7)"""
+        """operating system version (for example, 10.15.7)"""
         return self._props["os_version"]
 
 
@@ -828,12 +944,12 @@ class IdentityProvider(object):
 
     @property
     def name(self) -> str:
-        """name of the identity provider (e.g. Google)"""
+        """name of the identity provider (for example, Google)"""
         return self._props["name"]
 
     @property
     def url(self) -> str:
-        """URL of the identity provider (e.g. `https://accounts.google.com <https://accounts.google.com>`_)"""
+        """URL of the identity provider (for example, `https://accounts.google.com <https://accounts.google.com>`_)"""
         return self._props["url"]
 
 
@@ -1362,7 +1478,7 @@ class TunnelGroupBackend(object):
 
     @property
     def labels(self) -> Mapping[str, str]:
-        """labels to watch for tunnels on, e.g. app->foo, dc->bar"""
+        """labels to watch for tunnels on, for example app->foo, dc->bar"""
         return self._props["labels"]
 
     @property
@@ -1551,17 +1667,17 @@ class BotUser(object):
 
     @property
     def uri(self) -> str:
-        """URI to the API resource of this bot user"""
+        """URI to the API resource of this service user"""
         return self._props["uri"]
 
     @property
     def name(self) -> str:
-        """human-readable name used to identify the bot"""
+        """human-readable name used to identify the service user"""
         return self._props["name"]
 
     @property
     def active(self) -> bool:
-        """whether or not the bot is active"""
+        """whether or not the service user is active"""
         return self._props["active"]
 
     @property
@@ -1594,12 +1710,12 @@ class BotUserList(object):
 
     @property
     def bot_users(self) -> Sequence[BotUser]:
-        """the list of all bot users on this account"""
+        """the list of all service users on this account"""
         return self._props["bot_users"]
 
     @property
     def uri(self) -> str:
-        """URI of the bot users list API resource"""
+        """URI of the service users list API resource"""
         return self._props["uri"]
 
     @property
@@ -1800,7 +1916,7 @@ class Credential(object):
 
     @property
     def acl(self) -> Sequence[str]:
-        """optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions."""
+        """optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``."""
         return self._props["acl"]
 
     @property
@@ -2347,7 +2463,7 @@ class EndpointOAuthGitHub(object):
 
     @property
     def scopes(self) -> Sequence[str]:
-        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
+        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
         return self._props["scopes"]
 
     @property
@@ -2362,7 +2478,7 @@ class EndpointOAuthGitHub(object):
 
     @property
     def teams(self) -> Sequence[str]:
-        """a list of github teams identifiers. users will be allowed access to the endpoint if they are a member of any of these teams. identifiers should be in the 'slug' format qualified with the org name, e.g. ``org-name/team-name``"""
+        """a list of github teams identifiers. users will be allowed access to the endpoint if they are a member of any of these teams. identifiers should be in the 'slug' format qualified with the org name, for example ``org-name/team-name``"""
         return self._props["teams"]
 
     @property
@@ -2397,7 +2513,7 @@ class EndpointOAuthFacebook(object):
 
     @property
     def scopes(self) -> Sequence[str]:
-        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
+        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
         return self._props["scopes"]
 
     @property
@@ -2437,7 +2553,7 @@ class EndpointOAuthMicrosoft(object):
 
     @property
     def scopes(self) -> Sequence[str]:
-        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
+        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
         return self._props["scopes"]
 
     @property
@@ -2477,7 +2593,7 @@ class EndpointOAuthGoogle(object):
 
     @property
     def scopes(self) -> Sequence[str]:
-        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
+        """a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both ``client_id`` and ``client_secret`` to set scopes)"""
         return self._props["scopes"]
 
     @property
@@ -2677,12 +2793,12 @@ class EndpointSAML(object):
 
     @property
     def force_authn(self) -> bool:
-        """If true, indicates that whenever we redirect a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP."""
+        """If true, indicates that whenever ngrok redirects a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP."""
         return self._props["force_authn"]
 
     @property
     def allow_idp_initiated(self) -> bool:
-        """If true, the IdP may initiate a login directly (e.g. the user does not need to visit the endpoint first and then be redirected). The IdP should set the ``RelayState`` parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed."""
+        """If true, the IdP may initiate a login directly (for example, the user does not need to visit the endpoint first and then be redirected). The IdP should set the ``RelayState`` parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed."""
         return self._props["allow_idp_initiated"]
 
     @property
@@ -2707,7 +2823,7 @@ class EndpointSAML(object):
 
     @property
     def request_signing_certificate_pem(self) -> str:
-        """PEM-encoded x.509 certificate of the key pair that is used to sign all SAML requests that the ngrok SP makes to the IdP. Many IdPs do not support request signing verification, but we highly recommend specifying this in the IdP's configuration if it is supported."""
+        """PEM-encoded x.509 certificate of the key pair that is used to sign all SAML requests that the ngrok SP makes to the IdP. Many IdPs do not support request signing verification, but ngrok highly recommends specifying this in the IdP's configuration if it is supported."""
         return self._props["request_signing_certificate_pem"]
 
     @property
@@ -2767,12 +2883,12 @@ class EndpointSAMLMutate(object):
 
     @property
     def force_authn(self) -> bool:
-        """If true, indicates that whenever we redirect a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP."""
+        """If true, indicates that whenever ngrok redirects a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP."""
         return self._props["force_authn"]
 
     @property
     def allow_idp_initiated(self) -> bool:
-        """If true, the IdP may initiate a login directly (e.g. the user does not need to visit the endpoint first and then be redirected). The IdP should set the ``RelayState`` parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed."""
+        """If true, the IdP may initiate a login directly (for example, the user does not need to visit the endpoint first and then be redirected). The IdP should set the ``RelayState`` parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed."""
         return self._props["allow_idp_initiated"]
 
     @property
@@ -2969,7 +3085,7 @@ class EndpointTrafficPolicy(object):
 
     @property
     def value(self) -> str:
-        """the traffic policy that should be applied to the traffic on your endpoint."""
+        """the Traffic Policy that should be applied to the traffic on your endpoint."""
         return self._props["value"]
 
 
@@ -3203,7 +3319,7 @@ class HTTPSEdgeRoute(object):
 
     @property
     def traffic_policy(self) -> EndpointTrafficPolicy:
-        """the traffic policy associated with this edge or null"""
+        """the Traffic Policy associated with this edge or null"""
         return self._props["traffic_policy"]
 
 
@@ -3477,7 +3593,7 @@ class TCPEdge(object):
 
     @property
     def traffic_policy(self) -> EndpointTrafficPolicy:
-        """the traffic policy associated with this edge or null"""
+        """the Traffic Policy associated with this edge or null"""
         return self._props["traffic_policy"]
 
 
@@ -3637,7 +3753,7 @@ class TLSEdge(object):
 
     @property
     def traffic_policy(self) -> EndpointTrafficPolicy:
-        """the traffic policy associated with this edge or null"""
+        """the Traffic Policy associated with this edge or null"""
         return self._props["traffic_policy"]
 
 
@@ -3754,7 +3870,7 @@ class Endpoint(object):
 
     @property
     def type(self) -> str:
-        """whether the endpoint is ``ephemeral`` (served directly by an agent-initiated tunnel) or ``edge`` (served by an edge) or ``cloud (represents a cloud endpoint)``"""
+        """whether the endpoint is ``ephemeral`` (served directly by an agent-initiated tunnel) or ``edge`` (served by an edge) or ``cloud`` (represents a Cloud Endpoint)"""
         return self._props["type"]
 
     @property
@@ -3809,7 +3925,7 @@ class Endpoint(object):
 
     @property
     def traffic_policy(self) -> str:
-        """The traffic policy attached to this endpoint"""
+        """The Traffic Policy attached to this endpoint"""
         return self._props["traffic_policy"]
 
     @property
@@ -4159,6 +4275,16 @@ class EventTargetDatadog(object):
     def ddsite(self) -> str:
         """Datadog site to send event to."""
         return self._props["ddsite"]
+
+    @property
+    def intake_host(self) -> str:
+        """Hostname of a Datadog-compatible log intake to send events to instead of a Datadog site, with an optional path prefix such as intake.example.com/dd. Events go to the /api/v2/logs path after the prefix over HTTPS. Set either this or ddsite, not both."""
+        return self._props["intake_host"]
+
+    @property
+    def auth_scheme(self) -> str:
+        """How to send the API key. dd_api_key (the default) sends the DD-API-KEY header. bearer sends an Authorization: Bearer header."""
+        return self._props["auth_scheme"]
 
 
 class EventTargetAzureLogsIngestion(object):
@@ -4838,7 +4964,7 @@ class ReservedAddr(object):
 
     @property
     def region(self) -> str:
-        """reserve the address in this geographic ngrok datacenter. Optional, default is us. (au, eu, ap, us, jp, in, sa)"""
+        """reserve the address in this geographic ngrok datacenter. Optional, default is ``us``. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)"""
         return self._props["region"]
 
 
@@ -4953,12 +5079,12 @@ class ReservedDomain(object):
 
     @property
     def region(self) -> str:
-        """deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)"""
+        """deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)"""
         return self._props["region"]
 
     @property
     def cname_target(self) -> str:
-        """DNS CNAME target for a custom hostname, or null if the reserved domain is a subdomain of an ngrok owned domain (e.g. *.ngrok.app)"""
+        """DNS CNAME target for a custom hostname, or null if the reserved domain is a subdomain of an ngrok owned domain (for example, *.ngrok.app)"""
         return self._props["cname_target"]
 
     @property
@@ -4983,7 +5109,7 @@ class ReservedDomain(object):
 
     @property
     def resolves_to(self) -> Sequence[ReservedDomainResolvesToEntry]:
-        """DNS resolver targets configured for the reserved domain, or empty for "global" resolution."""
+        """Region and IP resolution targets configured for the Domain."""
         return self._props["resolves_to"]
 
 
@@ -5289,11 +5415,13 @@ class ServiceUser(object):
         self,
         name: str = None,
         active: bool = None,
+        roles: Sequence[str] = None,
     ):
         self._client.service_users.update(
             id=self.id,
             name=name,
             active=active,
+            roles=roles,
         )
 
     @property
@@ -5320,6 +5448,11 @@ class ServiceUser(object):
     def created_at(self) -> datetime:
         """timestamp when the api key was created, RFC 3339 format"""
         return self._props["created_at"]
+
+    @property
+    def roles(self) -> Sequence[str]:
+        """roles the service user holds, in a fixed order. Accepts developer, developer-readonly, and team-manager. Roles limit the service user's access tokens. They do not limit its API keys."""
+        return self._props["roles"]
 
 
 class ServiceUserList(object):
@@ -5537,7 +5670,7 @@ class SSHCredential(object):
 
     @property
     def acl(self) -> Sequence[str]:
-        """optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions."""
+        """optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``."""
         return self._props["acl"]
 
     @property

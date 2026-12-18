@@ -13,7 +13,7 @@ This library is published on [PyPi](https://pypi.org/project/ngrok-api/):
 
 ## Support
 
-The best place to get support using this library is through the [ngrok Slack Community](https://ngrok.com/slack). If you find any bugs, please contribute by opening a new GitHub issue.
+The best place to get support using this library is by opening a [new GitHub issue](https://github.com/ngrok/ngrok-api-python/issues/new/choose). For account or billing questions, contact [ngrok support](https://ngrok.com/support).
 
 ## Documentation
 
@@ -23,10 +23,13 @@ A quickstart guide and a full API reference are included in the [ngrok python AP
 
 Please consult the [documentation](https://python-api.docs.ngrok.com) for additional examples.
 
+Create an [access token](https://ngrok.com/docs/iam/access-tokens) with the scopes your API calls require. Set
+`NGROK_API_KEY` to the token. Grant the token `ip-policies:write` to create the policy and rules.
+
+    import os
     import ngrok
 
-    # Construct the API client
-    client = ngrok.Client("<API KEY>")
+    client = ngrok.Client(os.environ["NGROK_API_KEY"])
 
     # List all online tunnels
     for t in client.tunnels.list():
