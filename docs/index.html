@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="abuse_reports.html">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -270,14 +271,14 @@ HTTP API</a> from Python.</p>
 <section id="quickstart-example">
 <h3>Quickstart Example<a class="headerlink" href="#quickstart-example" title="Permalink to this heading">#</a></h3>
 <p>After you’ve installed the package, you’ll need an API key. Create one on the
-<a class="reference external" href="https://dashboard.ngrok.com/api/keys">API Keys page of your ngrok dashboard</a>.</p>
+<a class="reference external" href="https://dashboard.ngrok.com/api-keys">API Keys page of your ngrok dashboard</a>.</p>
 <p>In your application’s code, construct an <a class="reference internal" href="client.html#ngrok.Client" title="ngrok.Client"><code class="xref py py-class docutils literal notranslate"><span class="pre">Client</span></code></a> object
 with the API key. API services can be accessed as properties of the client
 object. That’s it!</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ngrok</span>
 
 <span class="c1"># construct the api client</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">&quot;&lt;API KEY&gt;&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">"&lt;API KEY&gt;"</span><span class="p">)</span>
 
 <span class="c1"># list all online tunnels</span>
 <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">tunnels</span><span class="o">.</span><span class="n">list</span><span class="p">():</span>
@@ -285,8 +286,8 @@ object. That’s it!</p>
 
 <span class="c1"># create an ip policy the allows traffic from some subnets</span>
 <span class="n">policy</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">ip_policies</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">cidr</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;24.0.0.0/8&quot;</span><span class="p">,</span> <span class="s2">&quot;12.0.0.0/8&quot;</span><span class="p">]:</span>
-    <span class="n">client</span><span class="o">.</span><span class="n">ip_policy_rules</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cidr</span><span class="o">=</span><span class="n">cidr</span><span class="p">,</span> <span class="n">ip_policy_id</span><span class="o">=</span><span class="n">policy</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;allow&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cidr</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"24.0.0.0/8"</span><span class="p">,</span> <span class="s2">"12.0.0.0/8"</span><span class="p">]:</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">ip_policy_rules</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cidr</span><span class="o">=</span><span class="n">cidr</span><span class="p">,</span> <span class="n">ip_policy_id</span><span class="o">=</span><span class="n">policy</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"allow"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -298,7 +299,7 @@ implements an <code class="docutils literal notranslate"><span class="pre">__ite
 pages for you.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ngrok</span>
 
-<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">&quot;&lt;API KEY&gt;&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">"&lt;API KEY&gt;"</span><span class="p">)</span>
 
 <span class="c1"># list all ip policies, transparently fetching additional</span>
 <span class="c1"># pages for you if necessary</span>
@@ -336,16 +337,16 @@ cred = client.credentials.update(“cr_1kYyunEyn6XHHlqyMBLrj5nxkoz”, metadata=
 section on <a class="reference internal" href="errors.html#errors"><span class="std std-ref">errors</span></a> for additional details.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ngrok</span>
 
-<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">&quot;&lt;API KEY&gt;&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="s2">"&lt;API KEY&gt;"</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="n">policy</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">ip_policies</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
-    <span class="n">client</span><span class="o">.</span><span class="n">ip_policy_rules</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cidr</span><span class="o">=</span><span class="s2">&quot;24.0.0.0/8&quot;</span><span class="p">,</span> <span class="n">ip_policy_id</span><span class="o">=</span><span class="n">policy</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;not a valid action&quot;</span><span class="p">)</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">ip_policy_rules</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cidr</span><span class="o">=</span><span class="s2">"24.0.0.0/8"</span><span class="p">,</span> <span class="n">ip_policy_id</span><span class="o">=</span><span class="n">policy</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"not a valid action"</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">ngrok</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;http status code&quot;</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">http_status_code</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ngrok error code&quot;</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">error_code</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ngrok error message&quot;</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;optional additional error-specific details&quot;</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">details</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"http status code"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">http_status_code</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ngrok error code"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">error_code</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ngrok error message"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"optional additional error-specific details"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">details</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -375,6 +376,7 @@ section on <a class="reference internal" href="errors.html#errors"><span class="
 <li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.ip_policies"><code class="docutils literal notranslate"><span class="pre">Client.ip_policies</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.ip_policy_rules"><code class="docutils literal notranslate"><span class="pre">Client.ip_policy_rules</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.ip_restrictions"><code class="docutils literal notranslate"><span class="pre">Client.ip_restrictions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.personal_access_tokens"><code class="docutils literal notranslate"><span class="pre">Client.personal_access_tokens</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.reserved_addrs"><code class="docutils literal notranslate"><span class="pre">Client.reserved_addrs</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.reserved_domains"><code class="docutils literal notranslate"><span class="pre">Client.reserved_domains</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="client.html#ngrok.Client.secrets"><code class="docutils literal notranslate"><span class="pre">Client.secrets</span></code></a></li>
@@ -908,8 +910,10 @@ section on <a class="reference internal" href="errors.html#errors"><span class="
 </li>
 <li class="toctree-l2"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog.api_key"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.api_key</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog.auth_scheme"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.auth_scheme</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog.ddsite"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.ddsite</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog.ddtags"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.ddtags</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog.intake_host"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.intake_host</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.EventTargetDatadog.service"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.service</span></code></a></li>
 </ul>
 </li>
@@ -1068,6 +1072,26 @@ section on <a class="reference internal" href="errors.html#errors"><span class="
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.Location.lat_long_radius_km"><code class="docutils literal notranslate"><span class="pre">Location.lat_long_radius_km</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.Location.latitude"><code class="docutils literal notranslate"><span class="pre">Location.latitude</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.Location.longitude"><code class="docutils literal notranslate"><span class="pre">Location.longitude</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.acl"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.acl</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.created_at"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.created_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.delete"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.delete()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.description"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.description</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.expires_at"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.expires_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.id"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.revoked_at"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.revoked_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.scopes"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.scopes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.token"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.token</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.update"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.update()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessToken.uri"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.uri</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessTokenList"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessTokenList.next_page_uri"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList.next_page_uri</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessTokenList.tokens"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList.tokens</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.PersonalAccessTokenList.uri"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList.uri</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="datatypes.html#ngrok.datatypes.Ref"><code class="docutils literal notranslate"><span class="pre">Ref</span></code></a><ul>
@@ -1248,6 +1272,7 @@ section on <a class="reference internal" href="errors.html#errors"><span class="
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.ServiceUser.delete"><code class="docutils literal notranslate"><span class="pre">ServiceUser.delete()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.ServiceUser.id"><code class="docutils literal notranslate"><span class="pre">ServiceUser.id</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.ServiceUser.name"><code class="docutils literal notranslate"><span class="pre">ServiceUser.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.ServiceUser.roles"><code class="docutils literal notranslate"><span class="pre">ServiceUser.roles</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.ServiceUser.update"><code class="docutils literal notranslate"><span class="pre">ServiceUser.update()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="datatypes.html#ngrok.datatypes.ServiceUser.uri"><code class="docutils literal notranslate"><span class="pre">ServiceUser.uri</span></code></a></li>
 </ul>
@@ -1485,6 +1510,18 @@ section on <a class="reference internal" href="errors.html#errors"><span class="
 <li class="toctree-l2"><a class="reference internal" href="abuse_reports.html#ngrok.services.AbuseReportsClient"><code class="docutils literal notranslate"><span class="pre">AbuseReportsClient</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="abuse_reports.html#ngrok.services.AbuseReportsClient.create"><code class="docutils literal notranslate"><span class="pre">AbuseReportsClient.create()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="abuse_reports.html#ngrok.services.AbuseReportsClient.get"><code class="docutils literal notranslate"><span class="pre">AbuseReportsClient.get()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient.create"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient.create()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient.delete"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient.delete()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient.get"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient.get()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient.list"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient.list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient.revoke"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient.revoke()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="personal_access_tokens.html#ngrok.services.PersonalAccessTokensClient.update"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokensClient.update()</span></code></a></li>
 </ul>
 </li>
 </ul>

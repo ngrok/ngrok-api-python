@@ -18,6 +18,15 @@ class Client(object):
         return AbuseReportsClient(self)
 
     @property
+    def personal_access_tokens(self) -> PersonalAccessTokensClient:
+        """Access tokens are scoped bearer credentials for the ngrok agent, the ngrok
+        API, and the ngrok MCP server. A token acts as its owner, a user or a
+        service user, and can use only its scopes, and only while the owner's
+        current role still grants them. The token value is returned only when it
+        is created; store it securely."""
+        return PersonalAccessTokensClient(self)
+
+    @property
     def agent_ingresses(self) -> AgentIngressesClient:
         return AgentIngressesClient(self)
 
@@ -26,7 +35,7 @@ class Client(object):
         """API Keys are used to authenticate to the `ngrok
         API <https://ngrok.com/docs/api#authentication>`_. You may use the API itself
         to provision and manage API Keys but you'll need to provision your first API
-        key from the `API Keys page <https://dashboard.ngrok.com/api/keys>`_ on your
+        key from the `API Keys page <https://dashboard.ngrok.com/api-keys>`_ on your
         ngrok.com dashboard."""
         return APIKeysClient(self)
 
@@ -119,7 +128,7 @@ class Client(object):
     @property
     def reserved_domains(self) -> ReservedDomainsClient:
         """Reserved Domains are hostnames that you can listen for traffic on. Domains
-        can be used to listen for http, https or tls traffic. You may use a domain
+        can be used to listen for http, https, or tls traffic. You may use a domain
         that you own by creating a CNAME record specified in the returned resource.
         This CNAME record points traffic for that domain to ngrok's edge servers."""
         return ReservedDomainsClient(self)

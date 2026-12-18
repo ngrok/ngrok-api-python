@@ -163,6 +163,7 @@
 <p class="caption" role="heading"><span class="caption-text">Services</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="abuse_reports.html">Abuse Reports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="personal_access_tokens.html">Access Tokens</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_ingresses.html">Agent Ingresses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api_keys.html">API Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="application_sessions.html">Application Sessions</a></li>
@@ -1166,7 +1167,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.BotUser.active">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">active</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ngrok.datatypes.BotUser.active" title="Permalink to this definition">#</a></dt>
-<dd><p>whether or not the bot is active</p>
+<dd><p>whether or not the service user is active</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
@@ -1204,7 +1205,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.BotUser.name">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.BotUser.name" title="Permalink to this definition">#</a></dt>
-<dd><p>human-readable name used to identify the bot</p>
+<dd><p>human-readable name used to identify the service user</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -1220,7 +1221,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.BotUser.uri">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.BotUser.uri" title="Permalink to this definition">#</a></dt>
-<dd><p>URI to the API resource of this bot user</p>
+<dd><p>URI to the API resource of this service user</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -1236,7 +1237,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.BotUserList.bot_users">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">bot_users</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#ngrok.datatypes.BotUser" title="ngrok.datatypes.BotUser"><span class="pre">BotUser</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.BotUserList.bot_users" title="Permalink to this definition">#</a></dt>
-<dd><p>the list of all bot users on this account</p>
+<dd><p>the list of all service users on this account</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<a class="reference internal" href="#ngrok.datatypes.BotUser" title="ngrok.datatypes.BotUser"><code class="xref py py-class docutils literal notranslate"><span class="pre">BotUser</span></code></a>]</p>
@@ -1258,7 +1259,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.BotUserList.uri">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.BotUserList.uri" title="Permalink to this definition">#</a></dt>
-<dd><p>URI of the bot users list API resource</p>
+<dd><p>URI of the service users list API resource</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -1486,7 +1487,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.Credential.acl">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">acl</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.Credential.acl" title="Permalink to this definition">#</a></dt>
-<dd><p>optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule. The <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule <code class="docutils literal notranslate"><span class="pre">bind:example.ngrok.io</span></code>. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*.example.com</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">y.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">*.example.com</span></code>, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*=example</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x=example</span></code>, <code class="docutils literal notranslate"><span class="pre">y=example</span></code>, etc. A rule of <code class="docutils literal notranslate"><span class="pre">'*'</span></code> is equivalent to no acl at all and will explicitly permit all actions.</p>
+<dd><p>optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule and the <code class="docutils literal notranslate"><span class="pre">traffic_policy:deny</span></code> rule. The <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule <code class="docutils literal notranslate"><span class="pre">bind:example.ngrok.io</span></code>. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*.example.com</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">y.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">*.example.com</span></code>, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*=example</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x=example</span></code>, <code class="docutils literal notranslate"><span class="pre">y=example</span></code>, etc. The <code class="docutils literal notranslate"><span class="pre">traffic_policy:deny</span></code> rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when <code class="docutils literal notranslate"><span class="pre">bind</span></code> rules restrict the endpoints it can create. A rule of <code class="docutils literal notranslate"><span class="pre">'*'</span></code> permits all binds. It does not override <code class="docutils literal notranslate"><span class="pre">traffic_policy:deny</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -1827,7 +1828,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.Endpoint.traffic_policy">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">traffic_policy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.Endpoint.traffic_policy" title="Permalink to this definition">#</a></dt>
-<dd><p>The traffic policy attached to this endpoint</p>
+<dd><p>The Traffic Policy attached to this endpoint</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -1860,7 +1861,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.Endpoint.type">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.Endpoint.type" title="Permalink to this definition">#</a></dt>
-<dd><p>whether the endpoint is <code class="docutils literal notranslate"><span class="pre">ephemeral</span></code> (served directly by an agent-initiated tunnel) or <code class="docutils literal notranslate"><span class="pre">edge</span></code> (served by an edge) or <code class="docutils literal notranslate"><span class="pre">cloud</span> <span class="pre">(represents</span> <span class="pre">a</span> <span class="pre">cloud</span> <span class="pre">endpoint)</span></code></p>
+<dd><p>whether the endpoint is <code class="docutils literal notranslate"><span class="pre">ephemeral</span></code> (served directly by an agent-initiated tunnel) or <code class="docutils literal notranslate"><span class="pre">edge</span></code> (served by an edge) or <code class="docutils literal notranslate"><span class="pre">cloud</span></code> (represents a Cloud Endpoint)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -2404,7 +2405,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointOAuthFacebook.scopes">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">scopes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.EndpointOAuthFacebook.scopes" title="Permalink to this definition">#</a></dt>
-<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
+<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -2475,7 +2476,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointOAuthGitHub.scopes">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">scopes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.EndpointOAuthGitHub.scopes" title="Permalink to this definition">#</a></dt>
-<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
+<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -2486,7 +2487,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointOAuthGitHub.teams">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">teams</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.EndpointOAuthGitHub.teams" title="Permalink to this definition">#</a></dt>
-<dd><p>a list of github teams identifiers. users will be allowed access to the endpoint if they are a member of any of these teams. identifiers should be in the ‘slug’ format qualified with the org name, e.g. <code class="docutils literal notranslate"><span class="pre">org-name/team-name</span></code></p>
+<dd><p>a list of github teams identifiers. users will be allowed access to the endpoint if they are a member of any of these teams. identifiers should be in the ‘slug’ format qualified with the org name, for example <code class="docutils literal notranslate"><span class="pre">org-name/team-name</span></code></p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -2601,7 +2602,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointOAuthGoogle.scopes">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">scopes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.EndpointOAuthGoogle.scopes" title="Permalink to this definition">#</a></dt>
-<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
+<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -2716,7 +2717,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointOAuthMicrosoft.scopes">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">scopes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.EndpointOAuthMicrosoft.scopes" title="Permalink to this definition">#</a></dt>
-<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (i.e. you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
+<dd><p>a list of provider-specific OAuth scopes with the permissions your OAuth app would like to ask for. these may not be set if you are using the ngrok-managed oauth app (that is, you must pass both <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">client_secret</span></code> to set scopes)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -3060,7 +3061,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointSAML.allow_idp_initiated">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_idp_initiated</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ngrok.datatypes.EndpointSAML.allow_idp_initiated" title="Permalink to this definition">#</a></dt>
-<dd><p>If true, the IdP may initiate a login directly (e.g. the user does not need to visit the endpoint first and then be redirected). The IdP should set the <code class="docutils literal notranslate"><span class="pre">RelayState</span></code> parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed.</p>
+<dd><p>If true, the IdP may initiate a login directly (for example, the user does not need to visit the endpoint first and then be redirected). The IdP should set the <code class="docutils literal notranslate"><span class="pre">RelayState</span></code> parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
@@ -3126,7 +3127,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointSAML.force_authn">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">force_authn</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ngrok.datatypes.EndpointSAML.force_authn" title="Permalink to this definition">#</a></dt>
-<dd><p>If true, indicates that whenever we redirect a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP.</p>
+<dd><p>If true, indicates that whenever ngrok redirects a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
@@ -3203,7 +3204,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointSAML.request_signing_certificate_pem">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">request_signing_certificate_pem</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.EndpointSAML.request_signing_certificate_pem" title="Permalink to this definition">#</a></dt>
-<dd><p>PEM-encoded x.509 certificate of the key pair that is used to sign all SAML requests that the ngrok SP makes to the IdP. Many IdPs do not support request signing verification, but we highly recommend specifying this in the IdP’s configuration if it is supported.</p>
+<dd><p>PEM-encoded x.509 certificate of the key pair that is used to sign all SAML requests that the ngrok SP makes to the IdP. Many IdPs do not support request signing verification, but ngrok highly recommends specifying this in the IdP’s configuration if it is supported.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -3230,7 +3231,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointSAMLMutate.allow_idp_initiated">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_idp_initiated</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ngrok.datatypes.EndpointSAMLMutate.allow_idp_initiated" title="Permalink to this definition">#</a></dt>
-<dd><p>If true, the IdP may initiate a login directly (e.g. the user does not need to visit the endpoint first and then be redirected). The IdP should set the <code class="docutils literal notranslate"><span class="pre">RelayState</span></code> parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed.</p>
+<dd><p>If true, the IdP may initiate a login directly (for example, the user does not need to visit the endpoint first and then be redirected). The IdP should set the <code class="docutils literal notranslate"><span class="pre">RelayState</span></code> parameter to the target URL of the resource they want the user to be redirected to after the SAML login assertion has been processed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
@@ -3274,7 +3275,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointSAMLMutate.force_authn">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">force_authn</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ngrok.datatypes.EndpointSAMLMutate.force_authn" title="Permalink to this definition">#</a></dt>
-<dd><p>If true, indicates that whenever we redirect a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP.</p>
+<dd><p>If true, indicates that whenever ngrok redirects a user to the IdP for authentication that the IdP must prompt the user for authentication credentials even if the user already has a valid session with the IdP.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
@@ -3421,7 +3422,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EndpointTrafficPolicy.value">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">value</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.EndpointTrafficPolicy.value" title="Permalink to this definition">#</a></dt>
-<dd><p>the traffic policy that should be applied to the traffic on your endpoint.</p>
+<dd><p>the Traffic Policy that should be applied to the traffic on your endpoint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -4012,6 +4013,17 @@
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.EventTargetDatadog.auth_scheme">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">auth_scheme</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.EventTargetDatadog.auth_scheme" title="Permalink to this definition">#</a></dt>
+<dd><p>How to send the API key. dd_api_key (the default) sends the DD-API-KEY header. bearer sends an Authorization: Bearer header.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.EventTargetDatadog.ddsite">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ddsite</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.EventTargetDatadog.ddsite" title="Permalink to this definition">#</a></dt>
 <dd><p>Datadog site to send event to.</p>
@@ -4026,6 +4038,17 @@
 <dt class="sig sig-object py" id="ngrok.datatypes.EventTargetDatadog.ddtags">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ddtags</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.EventTargetDatadog.ddtags" title="Permalink to this definition">#</a></dt>
 <dd><p>Tags to send with the event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.EventTargetDatadog.intake_host">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">intake_host</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.EventTargetDatadog.intake_host" title="Permalink to this definition">#</a></dt>
+<dd><p>Hostname of a Datadog-compatible log intake to send events to instead of a Datadog site, with an optional path prefix such as intake.example.com/dd. Events go to the /api/v2/logs path after the prefix over HTTPS. Set either this or ddsite, not both.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -4693,7 +4716,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.HTTPSEdgeRoute.traffic_policy">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">traffic_policy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><span class="pre">EndpointTrafficPolicy</span></a></em><a class="headerlink" href="#ngrok.datatypes.HTTPSEdgeRoute.traffic_policy" title="Permalink to this definition">#</a></dt>
-<dd><p>the traffic policy associated with this edge or null</p>
+<dd><p>the Traffic Policy associated with this edge or null</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a></p>
@@ -5142,7 +5165,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.IdentityProvider.name">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.IdentityProvider.name" title="Permalink to this definition">#</a></dt>
-<dd><p>name of the identity provider (e.g. Google)</p>
+<dd><p>name of the identity provider (for example, Google)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -5153,7 +5176,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.IdentityProvider.url">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">url</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.IdentityProvider.url" title="Permalink to this definition">#</a></dt>
-<dd><p>URL of the identity provider (e.g. <a class="reference external" href="https://accounts.google.com">https://accounts.google.com</a>)</p>
+<dd><p>URL of the identity provider (for example, <a class="reference external" href="https://accounts.google.com">https://accounts.google.com</a>)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -5206,6 +5229,158 @@
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ngrok.datatypes.</span></span><span class="sig-name descname"><span class="pre">PersonalAccessToken</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/datatypes.html#PersonalAccessToken"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken" title="Permalink to this definition">#</a></dt>
+<dd><dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.acl">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">acl</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.acl" title="Permalink to this definition">#</a></dt>
+<dd><p>rules that limit what this token can reach. Empty if the token has no acl.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.created_at">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">created_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.created_at" title="Permalink to this definition">#</a></dt>
+<dd><p>timestamp when the token was created, RFC 3339 format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.delete">
+<span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/datatypes.html#PersonalAccessToken.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.delete" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.description">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.description" title="Permalink to this definition">#</a></dt>
+<dd><p>human-readable description of this token</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.expires_at">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">expires_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.expires_at" title="Permalink to this definition">#</a></dt>
+<dd><p>optional expiration time, RFC 3339 format. Omitted if the token does not expire.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.id">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.id" title="Permalink to this definition">#</a></dt>
+<dd><p>unique identifier of the access token</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.revoked_at">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">revoked_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.revoked_at" title="Permalink to this definition">#</a></dt>
+<dd><p>optional timestamp when the token was revoked, RFC 3339 format. Omitted if not revoked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.scopes">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">scopes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.scopes" title="Permalink to this definition">#</a></dt>
+<dd><p>scopes this token was granted. Effective access is also limited by the owner’s current role.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.token">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">token</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.token" title="Permalink to this definition">#</a></dt>
+<dd><p>opaque bearer token secret. <strong>Only present in the Create response.</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scopes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/datatypes.html#PersonalAccessToken.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.update" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessToken.uri">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessToken.uri" title="Permalink to this definition">#</a></dt>
+<dd><p>URI of this access token API resource</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessTokenList">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ngrok.datatypes.</span></span><span class="sig-name descname"><span class="pre">PersonalAccessTokenList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/datatypes.html#PersonalAccessTokenList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.datatypes.PersonalAccessTokenList" title="Permalink to this definition">#</a></dt>
+<dd><dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessTokenList.next_page_uri">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">next_page_uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessTokenList.next_page_uri" title="Permalink to this definition">#</a></dt>
+<dd><p>URI for the next page of results, or null if there are no more pages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessTokenList.tokens">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tokens</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken" title="ngrok.datatypes.PersonalAccessToken"><span class="pre">PersonalAccessToken</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessTokenList.tokens" title="Permalink to this definition">#</a></dt>
+<dd><p>list of access tokens visible to the authenticated account</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken" title="ngrok.datatypes.PersonalAccessToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonalAccessToken</span></code></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.PersonalAccessTokenList.uri">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.PersonalAccessTokenList.uri" title="Permalink to this definition">#</a></dt>
+<dd><p>URI of the access token API resource list</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -5305,7 +5480,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.ReservedAddr.region">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">region</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.ReservedAddr.region" title="Permalink to this definition">#</a></dt>
-<dd><p>reserve the address in this geographic ngrok datacenter. Optional, default is us. (au, eu, ap, us, jp, in, sa)</p>
+<dd><p>reserve the address in this geographic ngrok datacenter. Optional, default is <code class="docutils literal notranslate"><span class="pre">us</span></code>. (<code class="docutils literal notranslate"><span class="pre">au</span></code>, <code class="docutils literal notranslate"><span class="pre">eu</span></code>, <code class="docutils literal notranslate"><span class="pre">ap</span></code>, <code class="docutils literal notranslate"><span class="pre">us</span></code>, <code class="docutils literal notranslate"><span class="pre">jp</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">sa</span></code>)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -5414,7 +5589,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.ReservedDomain.cname_target">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cname_target</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.ReservedDomain.cname_target" title="Permalink to this definition">#</a></dt>
-<dd><p>DNS CNAME target for a custom hostname, or null if the reserved domain is a subdomain of an ngrok owned domain (e.g. <a href="#id1"><span class="problematic" id="id2">*</span></a>.ngrok.app)</p>
+<dd><p>DNS CNAME target for a custom hostname, or null if the reserved domain is a subdomain of an ngrok owned domain (for example, <a href="#id1"><span class="problematic" id="id2">*</span></a>.ngrok.app)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -5485,7 +5660,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.ReservedDomain.region">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">region</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.ReservedDomain.region" title="Permalink to this definition">#</a></dt>
-<dd><p>deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)</p>
+<dd><p>deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (<code class="docutils literal notranslate"><span class="pre">au</span></code>, <code class="docutils literal notranslate"><span class="pre">eu</span></code>, <code class="docutils literal notranslate"><span class="pre">ap</span></code>, <code class="docutils literal notranslate"><span class="pre">us</span></code>, <code class="docutils literal notranslate"><span class="pre">jp</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">sa</span></code>)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -5496,7 +5671,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.ReservedDomain.resolves_to">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">resolves_to</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#ngrok.datatypes.ReservedDomainResolvesToEntry" title="ngrok.datatypes.ReservedDomainResolvesToEntry"><span class="pre">ReservedDomainResolvesToEntry</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.ReservedDomain.resolves_to" title="Permalink to this definition">#</a></dt>
-<dd><p>DNS resolver targets configured for the reserved domain, or empty for “global” resolution.</p>
+<dd><p>Region and IP resolution targets configured for the Domain.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<a class="reference internal" href="#ngrok.datatypes.ReservedDomainResolvesToEntry" title="ngrok.datatypes.ReservedDomainResolvesToEntry"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReservedDomainResolvesToEntry</span></code></a>]</p>
@@ -5810,7 +5985,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.SSHCredential.acl">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">acl</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.SSHCredential.acl" title="Permalink to this definition">#</a></dt>
-<dd><p>optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule. The <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule <code class="docutils literal notranslate"><span class="pre">bind:example.ngrok.io</span></code>. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*.example.com</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">y.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">*.example.com</span></code>, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*=example</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x=example</span></code>, <code class="docutils literal notranslate"><span class="pre">y=example</span></code>, etc. A rule of <code class="docutils literal notranslate"><span class="pre">'*'</span></code> is equivalent to no acl at all and will explicitly permit all actions.</p>
+<dd><p>optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule and the <code class="docutils literal notranslate"><span class="pre">traffic_policy:deny</span></code> rule. The <code class="docutils literal notranslate"><span class="pre">bind</span></code> rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule <code class="docutils literal notranslate"><span class="pre">bind:example.ngrok.io</span></code>. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*.example.com</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">y.example.com</span></code>, <code class="docutils literal notranslate"><span class="pre">*.example.com</span></code>, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of <code class="docutils literal notranslate"><span class="pre">bind:*=example</span></code> which will allow <code class="docutils literal notranslate"><span class="pre">x=example</span></code>, <code class="docutils literal notranslate"><span class="pre">y=example</span></code>, etc. The <code class="docutils literal notranslate"><span class="pre">traffic_policy:deny</span></code> rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when <code class="docutils literal notranslate"><span class="pre">bind</span></code> rules restrict the endpoints it can create. A rule of <code class="docutils literal notranslate"><span class="pre">'*'</span></code> permits all binds. It does not override <code class="docutils literal notranslate"><span class="pre">traffic_policy:deny</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -6557,9 +6732,20 @@
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="ngrok.datatypes.ServiceUser.roles">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">roles</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.ServiceUser.roles" title="Permalink to this definition">#</a></dt>
+<dd><p>roles the service user holds, in a fixed order. Accepts developer, developer-readonly, and team-manager. Roles limit the service user’s access tokens. They do not limit its API keys.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="ngrok.datatypes.ServiceUser.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/datatypes.html#ServiceUser.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.datatypes.ServiceUser.update" title="Permalink to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ngrok/datatypes.html#ServiceUser.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ngrok.datatypes.ServiceUser.update" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -6846,7 +7032,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.TCPEdge.traffic_policy">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">traffic_policy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><span class="pre">EndpointTrafficPolicy</span></a></em><a class="headerlink" href="#ngrok.datatypes.TCPEdge.traffic_policy" title="Permalink to this definition">#</a></dt>
-<dd><p>the traffic policy associated with this edge or null</p>
+<dd><p>the Traffic Policy associated with this edge or null</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a></p>
@@ -7328,7 +7514,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.TLSEdge.traffic_policy">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">traffic_policy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><span class="pre">EndpointTrafficPolicy</span></a></em><a class="headerlink" href="#ngrok.datatypes.TLSEdge.traffic_policy" title="Permalink to this definition">#</a></dt>
-<dd><p>the traffic policy associated with this edge or null</p>
+<dd><p>the Traffic Policy associated with this edge or null</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#ngrok.datatypes.EndpointTrafficPolicy" title="ngrok.datatypes.EndpointTrafficPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndpointTrafficPolicy</span></code></a></p>
@@ -7562,7 +7748,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.TunnelGroupBackend.labels">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">labels</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ngrok.datatypes.TunnelGroupBackend.labels" title="Permalink to this definition">#</a></dt>
-<dd><p>labels to watch for tunnels on, e.g. app-&gt;foo, dc-&gt;bar</p>
+<dd><p>labels to watch for tunnels on, for example app-&gt;foo, dc-&gt;bar</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</p>
@@ -7845,7 +8031,7 @@
 <dd><dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.UserAgent.browser_name">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">browser_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.UserAgent.browser_name" title="Permalink to this definition">#</a></dt>
-<dd><p>browser name (e.g. Chrome)</p>
+<dd><p>browser name (for example, Chrome)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -7856,7 +8042,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.UserAgent.browser_version">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">browser_version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.UserAgent.browser_version" title="Permalink to this definition">#</a></dt>
-<dd><p>browser version (e.g. 102)</p>
+<dd><p>browser version (for example, 102)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -7867,7 +8053,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.UserAgent.device_type">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">device_type</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.UserAgent.device_type" title="Permalink to this definition">#</a></dt>
-<dd><p>type of device (e.g. Desktop)</p>
+<dd><p>type of device (for example, Desktop)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -7878,7 +8064,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.UserAgent.os_name">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">os_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.UserAgent.os_name" title="Permalink to this definition">#</a></dt>
-<dd><p>operating system name (e.g. MacOS)</p>
+<dd><p>operating system name (for example, MacOS)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -7889,7 +8075,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="ngrok.datatypes.UserAgent.os_version">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">os_version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ngrok.datatypes.UserAgent.os_version" title="Permalink to this definition">#</a></dt>
-<dd><p>operating system version (e.g. 10.15.7)</p>
+<dd><p>operating system version (for example, 10.15.7)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
@@ -8754,8 +8940,10 @@
 </li>
 <li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog</span></code></a><ul>
 <li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog.api_key"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.api_key</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog.auth_scheme"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.auth_scheme</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog.ddsite"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.ddsite</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog.ddtags"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.ddtags</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog.intake_host"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.intake_host</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.EventTargetDatadog.service"><code class="docutils literal notranslate"><span class="pre">EventTargetDatadog.service</span></code></a></li>
 </ul>
 </li>
@@ -8914,6 +9102,26 @@
 <li><a class="reference internal" href="#ngrok.datatypes.Location.lat_long_radius_km"><code class="docutils literal notranslate"><span class="pre">Location.lat_long_radius_km</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.Location.latitude"><code class="docutils literal notranslate"><span class="pre">Location.latitude</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.Location.longitude"><code class="docutils literal notranslate"><span class="pre">Location.longitude</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken</span></code></a><ul>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.acl"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.acl</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.created_at"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.created_at</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.delete"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.delete()</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.description"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.description</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.expires_at"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.expires_at</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.id"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.id</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.revoked_at"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.revoked_at</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.scopes"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.scopes</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.token"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.token</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.update"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.update()</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessToken.uri"><code class="docutils literal notranslate"><span class="pre">PersonalAccessToken.uri</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessTokenList"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList</span></code></a><ul>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessTokenList.next_page_uri"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList.next_page_uri</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessTokenList.tokens"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList.tokens</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.PersonalAccessTokenList.uri"><code class="docutils literal notranslate"><span class="pre">PersonalAccessTokenList.uri</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#ngrok.datatypes.Ref"><code class="docutils literal notranslate"><span class="pre">Ref</span></code></a><ul>
@@ -9094,6 +9302,7 @@
 <li><a class="reference internal" href="#ngrok.datatypes.ServiceUser.delete"><code class="docutils literal notranslate"><span class="pre">ServiceUser.delete()</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.ServiceUser.id"><code class="docutils literal notranslate"><span class="pre">ServiceUser.id</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.ServiceUser.name"><code class="docutils literal notranslate"><span class="pre">ServiceUser.name</span></code></a></li>
+<li><a class="reference internal" href="#ngrok.datatypes.ServiceUser.roles"><code class="docutils literal notranslate"><span class="pre">ServiceUser.roles</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.ServiceUser.update"><code class="docutils literal notranslate"><span class="pre">ServiceUser.update()</span></code></a></li>
 <li><a class="reference internal" href="#ngrok.datatypes.ServiceUser.uri"><code class="docutils literal notranslate"><span class="pre">ServiceUser.uri</span></code></a></li>
 </ul>
