@@ -336,7 +336,7 @@
 <span class="sd">        :param description: human-readable description of this token. Optional, max 255 bytes.</span>
 <span class="sd">        :param expires_at: optional expiration time for this token. If unset the token does not expire.</span>
 <span class="sd">        :param scopes: scopes this token can use, for example ``["endpoints:read"]``. Each must be a scope you can grant.</span>
-<span class="sd">        :param acl: optional rules that limit what this token can reach. ``bind:`` rules limit the endpoints its agent can start. ``traffic_policy:deny`` stops its agent from setting a traffic policy. The acl doesn't limit the API calls the token's scopes allow.</span>
+<span class="sd">        :param acl: optional rules that limit what this token can reach. ``bind:`` rules limit the endpoints its agent can start. ``connect:`` rules limit the private endpoints it can dial, for example ``connect:*.staging.internal``. ``traffic_policy:deny`` stops its agent from setting a Traffic Policy. The acl doesn't limit the API calls the token's scopes allow.</span>
 
 <span class="sd">        https://ngrok.com/docs/api-reference/personalaccesstokens/create</span>
 <span class="sd">        """</span>
@@ -430,12 +430,14 @@
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">scopes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">acl</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PersonalAccessToken</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Update the description or scopes of an access token by ID.</span>
+<span class="w">        </span><span class="sd">"""Update the description, scopes, or acl of an access token by ID.</span>
 
 <span class="sd">        :param id: unique identifier of the access token to update</span>
 <span class="sd">        :param description: human-readable description of this token. Optional, max 255 bytes.</span>
 <span class="sd">        :param scopes: replaces the token's scopes. Omit to keep them.</span>
+<span class="sd">        :param acl: replaces the token's acl rules. Omit to keep them. An empty list removes the acl.</span>
 
 <span class="sd">        https://ngrok.com/docs/api-reference/personalaccesstokens/update</span>
 <span class="sd">        """</span>
@@ -446,6 +448,7 @@
         <span class="n">body_arg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
             <span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">,</span>
             <span class="n">scopes</span><span class="o">=</span><span class="n">scopes</span><span class="p">,</span>
+            <span class="n">acl</span><span class="o">=</span><span class="n">acl</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">http_client</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">body_arg</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">PersonalAccessToken</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span></div></div>
