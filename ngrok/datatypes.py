@@ -137,11 +137,13 @@ class PersonalAccessToken(object):
         self,
         description: str = None,
         scopes: Sequence[str] = None,
+        acl: Sequence[str] = None,
     ):
         self._client.personal_access_tokens.update(
             id=self.id,
             description=description,
             scopes=scopes,
+            acl=acl,
         )
 
     @property

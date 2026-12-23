@@ -79,7 +79,7 @@ class PersonalAccessTokensClient(object):
         :param description: human-readable description of this token. Optional, max 255 bytes.
         :param expires_at: optional expiration time for this token. If unset the token does not expire.
         :param scopes: scopes this token can use, for example ``["endpoints:read"]``. Each must be a scope you can grant.
-        :param acl: optional rules that limit what this token can reach. ``bind:`` rules limit the endpoints its agent can start. ``traffic_policy:deny`` stops its agent from setting a traffic policy. The acl doesn't limit the API calls the token's scopes allow.
+        :param acl: optional rules that limit what this token can reach. ``bind:`` rules limit the endpoints its agent can start. ``connect:`` rules limit the private endpoints it can dial, for example ``connect:*.staging.internal``. ``traffic_policy:deny`` stops its agent from setting a Traffic Policy. The acl doesn't limit the API calls the token's scopes allow.
 
         https://ngrok.com/docs/api-reference/personalaccesstokens/create
         """
@@ -173,12 +173,14 @@ class PersonalAccessTokensClient(object):
         id: str,
         description: str = None,
         scopes: Sequence[str] = None,
+        acl: Sequence[str] = None,
     ) -> PersonalAccessToken:
-        """Update the description or scopes of an access token by ID.
+        """Update the description, scopes, or acl of an access token by ID.
 
         :param id: unique identifier of the access token to update
         :param description: human-readable description of this token. Optional, max 255 bytes.
         :param scopes: replaces the token's scopes. Omit to keep them.
+        :param acl: replaces the token's acl rules. Omit to keep them. An empty list removes the acl.
 
         https://ngrok.com/docs/api-reference/personalaccesstokens/update
         """
@@ -189,6 +191,7 @@ class PersonalAccessTokensClient(object):
         body_arg = dict(
             description=description,
             scopes=scopes,
+            acl=acl,
         )
         result = self._client.http_client.patch(path, body_arg)
         return PersonalAccessToken(self._client, result)
